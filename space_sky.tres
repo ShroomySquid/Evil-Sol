@@ -1,0 +1,6 @@
+[gd_resource type="Sky" format=3 uid="uid://dqdemlp3k7fiy"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_1jtvj"]
+
+[resource]
+sky_material = SubResource("PanoramaSkyMaterial_1jtvj")

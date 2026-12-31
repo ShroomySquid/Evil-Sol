@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dqjw1de4v07db"]
+
+[ext_resource type="Script" uid="uid://b7d7r64ndn1d" path="res://scenes/orbit.gd" id="1_cl6ga"]
+
+[node name="Orbit" type="Node3D" unique_id=921134023]
+script = ExtResource("1_cl6ga")
