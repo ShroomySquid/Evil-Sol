@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bscgy7ecarqxg"]
+
+[ext_resource type="Sky" uid="uid://dqdemlp3k7fiy" path="res://space_sky.tres" id="1_80nbo"]
+[ext_resource type="PackedScene" uid="uid://vmmnsxab13bp" path="res://scenes/sun.tscn" id="2_e2o6t"]
+[ext_resource type="PackedScene" uid="uid://dqjw1de4v07db" path="res://scenes/orbit.tscn" id="3_feb5d"]
+
+[sub_resource type="Environment" id="Environment_e2o6t"]
+background_mode = 2
+sky = ExtResource("1_80nbo")
+glow_enabled = true
+
+[node name="Node3D" type="Node3D" unique_id=1542074276]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1408068729]
+environment = SubResource("Environment_e2o6t")
+
+[node name="Sun" parent="." unique_id=1812511983 instance=ExtResource("2_e2o6t")]
+
+[node name="Orbit" parent="." unique_id=921134023 instance=ExtResource("3_feb5d")]
