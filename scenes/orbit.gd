@@ -1,6 +1,8 @@
 @tool
 extends Node3D
 
+const DEFAULT_FIELD_SHAPE = preload("res://resources/default_planet_field.tres")
+
 @export_range(-10, 10, 0.1, "suffix:revolution/minute")
 var orbit_revolution: float = 1:
 	set = _set_orbit_revolution
@@ -11,7 +13,7 @@ var orbit_revolution: float = 1:
 @export var planet_rotation := Vector3.ZERO:
 	set = _set_planet_rotation
 
-@export var planet_field: Shape3D = preload("res://resources/default_planet_field.tres"):
+@export var planet_field: Shape3D = DEFAULT_FIELD_SHAPE:
 	get = _get_planet_field,
 	set = _set_planet_field
 
@@ -28,6 +30,7 @@ func _init() -> void:
 	_field_query.collide_with_bodies = true
 	_field_query.collision_mask = 0b1000
 	_field_query.motion = Vector3.ZERO
+	_field_query.shape = DEFAULT_FIELD_SHAPE
 
 func _process(delta: float) -> void:
 	_revolution += TAU * orbit_revolution / 60 * delta
