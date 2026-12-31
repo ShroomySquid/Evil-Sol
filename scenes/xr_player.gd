@@ -4,4 +4,4 @@ extends Node3D
 @onready var origin: XROrigin3D = %XROrigin3D
 @onready var head: XRCamera3D = %Head
 @onready var left: XRController3D = %Left
-@onready var right: XRCamera3D = %Right
+@onready var right: XRController3D = %Right
