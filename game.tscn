@@ -25,5 +25,19 @@ transform = Transform3D(0.7842261, 0.3255622, -0.5282032, 0, 0.8512883, 0.524698
 [node name="Sun" parent="." unique_id=1812511983 instance=ExtResource("2_e2o6t")]
 
 [node name="Orbit1" parent="." unique_id=921134023 instance=ExtResource("3_feb5d")]
+orbit_revolution = 4.0
 planet_rotation = Vector3(0, -10, 0)
+planet_scene = ExtResource("4_fc0e3")
+
+[node name="Orbit2" parent="." unique_id=2141081989 instance=ExtResource("3_feb5d")]
+transform = Transform3D(1, 0, 0, 0, 0.99619466, 0.08715573, 0, -0.08715573, 0.99619466, 0, 0, 0)
+orbit_revolution = -2.0
+orbit_radius = 2.0
+planet_rotation = Vector3(0, 60, 0)
+planet_scene = ExtResource("4_fc0e3")
+
+[node name="Orbit3" parent="." unique_id=1783070365 instance=ExtResource("3_feb5d")]
+transform = Transform3D(1, 0, 0, 0, 0.9961946, -0.08715573, 0, 0.08715573, 0.9961946, 0, 0, 0)
+orbit_radius = 3.0
+planet_rotation = Vector3(0, 60, 0)
 planet_scene = ExtResource("4_fc0e3")

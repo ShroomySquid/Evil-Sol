@@ -1,11 +1,11 @@
 @tool
 extends Node3D
 
-@export_range(0, 10, 0.1, "suffix:revolution/minute")
+@export_range(-10, 10, 0.1, "suffix:revolution/minute")
 var orbit_revolution: float = 1:
 	set = _set_speed
 
-@export var orbit_radius: float = 10:
+@export var orbit_radius: float = 1:
 	set = _set_radius
 
 @export var planet_rotation := Vector3.ZERO:
