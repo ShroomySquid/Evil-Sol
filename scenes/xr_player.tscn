@@ -2,28 +2,32 @@
 
 [ext_resource type="Script" uid="uid://dewlfpfdxpm5m" path="res://scenes/xr_player.gd" id="1_iw8yc"]
 
-[node name="XRPlayer" type="Node3D" unique_id=422908028]
+[node name="XRPlayer" type="RemoteTransform3D" unique_id=673848069]
+remote_path = NodePath("SubViewport/Node3D")
 script = ExtResource("1_iw8yc")
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=155753130]
 unique_name_in_owner = true
 use_xr = true
 
-[node name="XROrigin3D" type="XROrigin3D" parent="SubViewport" unique_id=1251705496]
+[node name="Node3D" type="Node3D" parent="SubViewport" unique_id=969360445]
+
+[node name="XROrigin3D" type="XROrigin3D" parent="SubViewport/Node3D" unique_id=1251705496]
 unique_name_in_owner = true
 
-[node name="OpenXRRenderModelManager" type="OpenXRRenderModelManager" parent="SubViewport/XROrigin3D" unique_id=1275659395]
+[node name="OpenXRRenderModelManager" type="OpenXRRenderModelManager" parent="SubViewport/Node3D/XROrigin3D" unique_id=1275659395]
 
-[node name="Head" type="XRCamera3D" parent="SubViewport/XROrigin3D" unique_id=1637572904]
+[node name="Head" type="XRCamera3D" parent="SubViewport/Node3D/XROrigin3D" unique_id=1637572904]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+current = true
 
-[node name="Left" type="XRController3D" parent="SubViewport/XROrigin3D" unique_id=431491571]
+[node name="Left" type="XRController3D" parent="SubViewport/Node3D/XROrigin3D" unique_id=431491571]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1, 0)
 tracker = &"left_hand"
 
-[node name="Right" type="XRController3D" parent="SubViewport/XROrigin3D" unique_id=1399286137]
+[node name="Right" type="XRController3D" parent="SubViewport/Node3D/XROrigin3D" unique_id=1399286137]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 0)
 tracker = &"right_hand"
