@@ -2,18 +2,17 @@ extends CharacterBody3D
 
 @onready var camera := %Camera3D
 
-@export var speed: float = 50.0
-@export var acceleration: float = 100.0
-@export var jump_velocity: float = 4.5
-
+@export var speed: float = 5.0
+@export var acceleration: float = 10.0
+@export var jump_velocity: float = 10.0
 @export var mouse_sensitivity: float = 0.002
 
 var is_gravity := false
 var is_on_planet_surface := false
 var gravity_str : float
-var gracity_dir : Vector3
 var planet_position : Vector3
 var local_velocity := Vector3.ZERO
+var temp_global_basis : Basis
 
 func _ready():
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -39,8 +38,8 @@ func _physics_process(delta):
         "move_down"
 	)
 	if is_gravity:
-		var new_y = -global_position.direction_to(planet_position)
-		var new_x = new_y.cross(-global_basis.z).normalized()
+		var new_y = planet_position.direction_to(global_position)
+		var new_x = new_y.cross(global_basis.z).normalized()
 		var new_z = new_x.cross(new_y).normalized()
 		global_basis = Basis(new_x, new_y, new_z)
 		
@@ -48,7 +47,7 @@ func _physics_process(delta):
 	var direction = Vector3(input_dir.x, 0, input_dir.y).normalized()
 	
 	# Movement with acceleration
-	if direction:
+	if direction && is_on_planet_surface:
 		local_velocity.x = move_toward(local_velocity.x,direction.x * speed,acceleration * delta)
 		local_velocity.z = move_toward(local_velocity.z,direction.z * speed,acceleration * delta)
 	else:
@@ -57,15 +56,15 @@ func _physics_process(delta):
 
 	# Gravity
 	if is_gravity:
-		local_velocity.y += -gravity_str * delta
-	
-	# Jump
-	if Input.is_action_just_pressed("jump"):
-		local_velocity.y = jump_velocity
+		local_velocity.y -= gravity_str * delta
 	
 	# Surface
-	if is_on_planet_surface:
+	if is_on_planet_surface && local_velocity.y < 0.0:
 		local_velocity.y = 0.0
+
+	# Jump
+	if Input.is_action_just_pressed("jump") && is_on_planet_surface:
+		local_velocity.y = jump_velocity
 	
 	velocity = global_basis * local_velocity
 	move_and_slide()

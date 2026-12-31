@@ -1,8 +1,14 @@
 [gd_scene format=3 uid="uid://byab64nxqa87a"]
 
 [ext_resource type="Script" uid="uid://bk4s6ms61mwk2" path="res://FelixStuff/planet_template.gd" id="1_80c5i"]
+[ext_resource type="Texture2D" uid="uid://dijexfu7asvf7" path="res://icon.svg" id="2_xl11u"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8bgnm"]
+albedo_texture = ExtResource("2_xl11u")
+uv1_triplanar = true
 
 [sub_resource type="SphereMesh" id="SphereMesh_bsd7s"]
+material = SubResource("StandardMaterial3D_8bgnm")
 radius = 5.0
 height = 10.0
 
