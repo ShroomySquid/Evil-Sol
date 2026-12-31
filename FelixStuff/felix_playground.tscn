@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cqvnkje6iupum"]
+
+[ext_resource type="PackedScene" uid="uid://byab64nxqa87a" path="res://FelixStuff/planet_template.tscn" id="1_xatuy"]
+[ext_resource type="PackedScene" uid="uid://bh7480f2yb2fh" path="res://FelixStuff/player.tscn" id="2_i6wh8"]
+
+[node name="FelixPlayground" type="Node3D" unique_id=12339821]
+
+[node name="PlanetTemplate" parent="." unique_id=503982740 instance=ExtResource("1_xatuy")]
+
+[node name="PlanetTemplate2" parent="." unique_id=253886588 instance=ExtResource("1_xatuy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 22.922197)
+
+[node name="Player" parent="." unique_id=1292560677 instance=ExtResource("2_i6wh8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.6657047, 22.453634)
