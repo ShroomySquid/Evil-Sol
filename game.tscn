@@ -3,6 +3,7 @@
 [ext_resource type="Sky" uid="uid://dqdemlp3k7fiy" path="res://space_sky.tres" id="1_80nbo"]
 [ext_resource type="PackedScene" uid="uid://vmmnsxab13bp" path="res://scenes/sun.tscn" id="2_e2o6t"]
 [ext_resource type="PackedScene" uid="uid://dqjw1de4v07db" path="res://scenes/orbit.tscn" id="3_feb5d"]
+[ext_resource type="PackedScene" uid="uid://gyg00ytxqxgy" path="res://scenes/test_planet.tscn" id="4_fc0e3"]
 
 [sub_resource type="Environment" id="Environment_e2o6t"]
 background_mode = 2
@@ -14,6 +15,11 @@ glow_enabled = true
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1408068729]
 environment = SubResource("Environment_e2o6t")
 
+[node name="DefaultCamera" type="Camera3D" parent="." unique_id=1410386877]
+editor_description = "Non-current camera just so we see something until a proper character is there with its own current camera."
+transform = Transform3D(0.7842261, 0.3255622, -0.5282032, 0, 0.8512883, 0.52469826, 0.6204751, -0.41148207, 0.66760254, -2.1128166, 2.0987968, 2.670415)
+
 [node name="Sun" parent="." unique_id=1812511983 instance=ExtResource("2_e2o6t")]
 
-[node name="Orbit" parent="." unique_id=921134023 instance=ExtResource("3_feb5d")]
+[node name="Orbit1" parent="." unique_id=921134023 instance=ExtResource("3_feb5d")]
+planet_scene = ExtResource("4_fc0e3")
