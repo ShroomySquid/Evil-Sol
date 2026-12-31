@@ -8,6 +8,9 @@
 [sub_resource type="Environment" id="Environment_e2o6t"]
 background_mode = 2
 sky = ExtResource("1_80nbo")
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.01
 glow_enabled = true
 
 [node name="Node3D" type="Node3D" unique_id=1542074276]
