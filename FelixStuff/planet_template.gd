@@ -1,4 +1,4 @@
-extends RigidBody3D
+extends AnimatableBody3D
 
 @export var attraction_strength: float = 10.0
 
