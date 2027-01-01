@@ -29,12 +29,6 @@ func _unhandled_input(event):
 func _physics_process(delta):
 	# Get movement input
 	var target_basis: Basis
-	var input_dir = Input.get_vector(
-		"move_left",
-		"move_right",
-		"move_up",
-        "move_down"
-	)
 	if _planet:
 		var new_y = _planet.global_position.direction_to(global_position)
 		var new_x = new_y.cross(global_basis.z.normalized()).normalized()
@@ -53,8 +47,13 @@ func _physics_process(delta):
 		pivot_camera.rotation.x = clampf(pivot_camera.rotation.x - mouselook.y * mouse_sensitivity, -PI / 2, PI / 2)
 		mouselook = Vector2.ZERO
 
+	var joylook := Input.get_vector("look_left", "look_right", "look_down", "look_up")
+	rotate_object_local(Vector3.DOWN, joylook.x * 0.1)
+	pivot_camera.rotation.x = clampf(pivot_camera.rotation.x + joylook.y * 0.1, -PI / 2, PI / 2)
+
 	# Convert input to world direction
-	var direction = Vector3(input_dir.x, 0, input_dir.y).normalized()
+	var input_dir = Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	var direction = Vector3(input_dir.x, 0, input_dir.y)
 	var local_velocity := velocity * global_basis
 
 	if is_on_floor():
