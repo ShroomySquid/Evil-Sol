@@ -21,10 +21,9 @@ radius = 10.0
 [sub_resource type="SphereShape3D" id="SphereShape3D_xl11u"]
 radius = 6.0
 
-[node name="PlanetTemplate" type="RigidBody3D" unique_id=503982740]
-collision_layer = 4
+[node name="PlanetTemplate" type="AnimatableBody3D" unique_id=564945918]
+collision_layer = 7
 collision_mask = 3
-gravity_scale = 0.0
 script = ExtResource("1_80c5i")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1190667078]
