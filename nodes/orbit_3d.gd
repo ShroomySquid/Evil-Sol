@@ -30,6 +30,8 @@ var _revolution: float = 0:
 	set(value):
 		_revolution = fposmod(value, TAU)
 
+var _spin := Vector3.ZERO
+
 func _init() -> void:
 	child_order_changed.connect(_on_child_order_changed)
 	_field_query.collide_with_areas = false
@@ -43,14 +45,13 @@ func _ready() -> void:
 	_planet = get_child(0) as Node3D
 
 func _physics_process(delta: float) -> void:
+	_spin += planet_rotation / 60 * delta
 	_revolution += TAU * orbit_revolution / 60 * delta
 	if _planet:
-		_planet.position = Vector3(cos(_revolution), 0, sin(_revolution)) * orbit_radius
-		_planet.rotation += planet_rotation / 60 * delta
-		_planet.scale = Vector3.ONE * planet_scale
-
-		# if _planet is AnimatableBody3D:
-		# 	_planet.constant_linear_velocity = (global_basis.y.normalized() * (orbit_revolution * TAU / 60.0)).cross(_planet.position)
+		_planet.transform = Transform3D(
+			Basis.from_euler(_spin).scaled(Vector3.ONE * planet_scale),
+			Vector3(cos(_revolution), 0, sin(_revolution)) * orbit_radius,
+		)
 
 		if Engine.is_editor_hint():
 			return

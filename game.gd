@@ -10,6 +10,6 @@ func _ready() -> void:
 
 func _spawn_steffy() -> void:
 	var steffy: CharacterBody3D = steffy_scene.instantiate()
+	get_tree().root.add_child(steffy)
 	steffy.transform = Transform3D(start.global_basis.orthonormalized(), start.global_position)
 	steffy.up_direction = steffy.basis.y.normalized()
-	get_tree().root.add_child(steffy)

@@ -10,6 +10,7 @@
 [node name="Player" type="CharacterBody3D" unique_id=1292560677 groups=["Player"]]
 collision_mask = 5
 script = ExtResource("1_qf535")
+jump_velocity = 15.0
 
 [node name="STEFFY" parent="." unique_id=881781507 instance=ExtResource("2_8bgnm")]
 transform = Transform3D(-8, 0, 1.2079664e-06, 0, 8, 0, -1.2079664e-06, 0, -8, 0, -0.8, 0)
