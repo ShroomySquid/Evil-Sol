@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+window/vsync/vsync_mode=0
 
 [editor]
 
@@ -231,14 +232,17 @@ joypads/ignore_joypad_on_unfocused_application=true
 
 [layer_names]
 
+3d_render/layer_2="xr"
 3d_physics/layer_1="PlayerSmall"
 3d_physics/layer_2="PlayerTitan"
 3d_physics/layer_3="Planet"
-3d_physics/layer_4="Sol"
+3d_physics/layer_4="xr_hand"
 
 [physics]
 
 3d/physics_engine="Jolt Physics"
+common/physics_interpolation=true
+common/enable_object_picking=false
 
 [rendering]
 

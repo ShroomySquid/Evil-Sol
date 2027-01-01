@@ -4,3 +4,5 @@
 
 [node name="Orbit" type="Node3D" unique_id=921134023]
 script = ExtResource("1_cl6ga")
+
+[connection signal="child_order_changed" from="." to="." method="_on_child_order_changed"]

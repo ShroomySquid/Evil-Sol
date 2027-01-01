@@ -1,38 +1,87 @@
 @tool
 extends Node3D
 
-@export_range(0, 10, 0.1, "suffix:revolution/minute")
-var orbit_revolution: float = 1:
-	set = _set_speed
+const DEFAULT_PLANET_FIELD = 0.2
+const PLANET_FIELD_FEEDBACK = &"planet_field_feedback"
 
-@export var orbit_radius: float = 10:
-	set = _set_radius
+@export_range(-100, 100, 0.1, "suffix:revolution/minute")
+var orbit_revolution: float = 1:
+	set = _set_orbit_revolution
+
+@export var orbit_radius: float = 1:
+	set = _set_orbit_radius
 
 @export var planet_rotation := Vector3.ZERO:
 	set = _set_planet_rotation
 
-@export var planet_scene: PackedScene:
-	set = _set_planet_scene
+@export_custom(PROPERTY_HINT_LINK, "")
+var planet_scale := Vector3.ONE:
+	set = _set_planet_scale
+
+@export var planet_field: float = DEFAULT_PLANET_FIELD:
+	get = _get_planet_field,
+	set = _set_planet_field
 
 var _planet: Node3D
+var _field_query := PhysicsShapeQueryParameters3D.new()
+var _field_result := PhysicsIntersectShapeResult3D.new()
 
 var _revolution: float = 0:
 	set(value):
 		_revolution = fposmod(value, TAU)
 
-func _ready() -> void:
-	_instantiate_planet()
+func _init() -> void:
+	_field_query.collide_with_areas = false
+	_field_query.collide_with_bodies = true
+	_field_query.collision_mask = 0b1000
+	_field_query.motion = Vector3.ZERO
+	_field_query.shape = SphereShape3D.new()
+	_field_query.shape.radius = DEFAULT_PLANET_FIELD
 
-func _process(delta: float) -> void:
+func _ready() -> void:
+	_planet = get_child(0) as Node3D
+
+func _physics_process(delta: float) -> void:
 	_revolution += TAU * orbit_revolution / 60 * delta
 	if _planet:
 		_planet.position = Vector3(cos(_revolution), 0, sin(_revolution)) * orbit_radius
 		_planet.rotation += planet_rotation / 60 * delta
+		_planet.scale = planet_scale
 
-func _set_speed(value: float) -> void:
+		if Engine.is_editor_hint():
+			return
+
+		_field_query.transform = Transform3D(Basis(), _planet.global_position)
+
+		var hit := get_world_3d().direct_space_state.intersect_shape_into(_field_query, _field_result)
+		if not hit:
+			return
+
+		for i in _field_result.get_intersection_count():
+			var collider := _field_result.get_collider(i) as Node3D
+			if not collider:
+				continue
+
+			var direction := global_basis.y.cross(_planet.position).normalized() * signf(orbit_revolution)
+			var diff := collider.global_position - _planet.global_position
+			var dot := direction.dot(diff.normalized())
+			var d := _planet.global_position.distance_to(collider.global_position)
+			var f := clampf(remap(d, planet_field * 0.5, planet_field * 0.9, 1, 0), 0, 1)
+			if not is_zero_approx(f):
+				_revolution += 0.8 * dot * f * TAU * orbit_revolution / 60 * delta
+			if collider.has_method(PLANET_FIELD_FEEDBACK):
+				collider.call(PLANET_FIELD_FEEDBACK, _planet.global_position, f)
+
+func _notification(what: int) -> void:
+	match what:
+		NOTIFICATION_EDITOR_PRE_SAVE:
+			if _planet:
+				_planet.transform = Transform3D.IDENTITY
+
+func _set_orbit_revolution(value: float) -> void:
 	orbit_revolution = value
 
-func _set_radius(value: float) -> void:
+func _set_orbit_radius(value: float) -> void:
 	orbit_radius = value
 	if _planet:
 		_planet.position.z = orbit_radius
@@ -40,15 +89,16 @@ func _set_radius(value: float) -> void:
 func _set_planet_rotation(value: Vector3) -> void:
 	planet_rotation = value
 
-func _set_planet_scene(value: PackedScene) -> void:
-	planet_scene = value
-	_instantiate_planet()
-
-func _instantiate_planet() -> void:
+func _set_planet_scale(value: Vector3) -> void:
+	planet_scale = value
 	if _planet:
-		_planet.queue_free()
-		_planet = null
-	if is_inside_tree() and planet_scene:
-		_planet = planet_scene.instantiate()
-		_planet.position.z = orbit_radius
-		add_child(_planet)
+		_planet.scale = planet_scale
+
+func _get_planet_field() -> float:
+	return _field_query.shape.radius
+
+func _set_planet_field(value: float) -> void:
+	_field_query.shape.radius = value
+
+func _on_child_order_changed() -> void:
+	_planet = get_child(0) as Node3D

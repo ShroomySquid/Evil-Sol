@@ -7,10 +7,11 @@ noise = SubResource("FastNoiseLite_88e3s")
 seamless = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7jktm"]
-albedo_color = Color(2.454227, 2.454227, 0, 1)
+albedo_color = Color(1.4369954, 1.4369954, 0, 1)
 albedo_texture = SubResource("NoiseTexture2D_vef74")
 emission_enabled = true
-emission = Color(2.454227, 2.454227, 0, 1)
+emission = Color(1.4369954, 1.4369954, 0, 1)
+emission_energy_multiplier = 0.5
 emission_texture = SubResource("NoiseTexture2D_vef74")
 uv1_triplanar = true
 
@@ -102,4 +103,5 @@ visible = false
 mesh = SubResource("ArrayMesh_y1jb7")
 
 [node name="Icosphere_001" type="MeshInstance3D" parent="." unique_id=72798407]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
 mesh = SubResource("ArrayMesh_tnk00")
