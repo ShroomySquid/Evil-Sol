@@ -1,5 +1,6 @@
 @tool
 extends Node3D
+class_name Orbit3D
 
 const DEFAULT_PLANET_FIELD = 0.2
 const PLANET_FIELD_FEEDBACK = &"planet_field_feedback"
@@ -30,6 +31,7 @@ var _revolution: float = 0:
 		_revolution = fposmod(value, TAU)
 
 func _init() -> void:
+	child_order_changed.connect(_on_child_order_changed)
 	_field_query.collide_with_areas = false
 	_field_query.collide_with_bodies = true
 	_field_query.collision_mask = 0b1000
@@ -46,6 +48,9 @@ func _physics_process(delta: float) -> void:
 		_planet.position = Vector3(cos(_revolution), 0, sin(_revolution)) * orbit_radius
 		_planet.rotation += planet_rotation / 60 * delta
 		_planet.scale = Vector3.ONE * planet_scale
+
+		# if _planet is AnimatableBody3D:
+		# 	_planet.constant_linear_velocity = (global_basis.y.normalized() * (orbit_revolution * TAU / 60.0)).cross(_planet.position)
 
 		if Engine.is_editor_hint():
 			return

@@ -1,20 +1,30 @@
 [gd_scene format=3 uid="uid://bh7480f2yb2fh"]
 
 [ext_resource type="Script" uid="uid://b1pet3ijg8k2w" path="res://FelixStuff/player.gd" id="1_qf535"]
+[ext_resource type="PackedScene" uid="uid://n5pnc5cedv30" path="res://assets/STEFFY.glb" id="2_8bgnm"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_jqano"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xatuy"]
 
 [node name="Player" type="CharacterBody3D" unique_id=1292560677 groups=["Player"]]
+collision_mask = 5
 script = ExtResource("1_qf535")
 
+[node name="STEFFY" parent="." unique_id=881781507 instance=ExtResource("2_8bgnm")]
+transform = Transform3D(-8, 0, 1.2079664e-06, 0, 8, 0, -1.2079664e-06, 0, -8, 0, -0.8, 0)
+
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1079453134]
+visible = false
 mesh = SubResource("CapsuleMesh_jqano")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1579409055]
 shape = SubResource("CapsuleShape3D_xatuy")
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1883372056]
+[node name="PivotCamera" type="Node3D" parent="." unique_id=829217149]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7437303, -0.1550206)
+
+[node name="Camera3D" type="Camera3D" parent="PivotCamera" unique_id=1883372056]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7437303, 2.8449793)
+current = true

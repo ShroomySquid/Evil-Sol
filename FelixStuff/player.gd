@@ -1,11 +1,14 @@
 extends CharacterBody3D
 
-@onready var camera := %Camera3D
-
 @export var speed: float = 5.0
 @export var acceleration: float = 10.0
 @export var jump_velocity: float = 10.0
 @export var mouse_sensitivity: float = 0.002
+
+@onready var camera := %Camera3D
+@onready var pivot_camera: Node3D = %PivotCamera
+
+var _planet: Node3D
 
 var is_gravity := false
 #var is_on_planet_surface := false
@@ -34,8 +37,8 @@ func _physics_process(delta):
 		"move_up",
         "move_down"
 	)
-	if is_gravity:
-		var new_y = planet_position.direction_to(global_position)
+	if _planet:
+		var new_y = _planet.global_position.direction_to(global_position)
 		var new_x = new_y.cross(global_basis.z.normalized()).normalized()
 		var new_z = new_x.cross(new_y).normalized()
 		target_basis = Basis(new_x, new_y, new_z)
@@ -46,7 +49,7 @@ func _physics_process(delta):
 
 	if not mouselook.is_zero_approx():
 		rotate_object_local(Vector3.DOWN, mouselook.x * mouse_sensitivity)
-		camera.rotation.x = clampf(camera.rotation.x - mouselook.y * mouse_sensitivity, -PI / 2, PI / 2)
+		pivot_camera.rotation.x = clampf(pivot_camera.rotation.x - mouselook.y * mouse_sensitivity, -PI / 2, PI / 2)
 		mouselook = Vector2.ZERO
 
 	# Convert input to world direction
@@ -64,14 +67,17 @@ func _physics_process(delta):
 
 	velocity = global_basis * local_velocity
 
-	if is_gravity:
-		velocity -= target_basis.y.normalized() * gravity_str * delta
+	if _planet:
+		velocity -= target_basis.y.normalized() * 9.8 * delta
 
 	# Jump
 	if Input.is_action_just_pressed("jump") && is_on_floor():
 		velocity += target_basis.y * jump_velocity
 
 	move_and_slide()
+
+func follow_planet(planet: Node3D) -> void:
+	_planet = planet
 
 func apply_gravity(new_gravity_str, new_planet_position):
 	is_gravity = true

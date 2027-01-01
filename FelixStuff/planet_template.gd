@@ -4,7 +4,7 @@ extends AnimatableBody3D
 
 func _on_area_3d_body_entered(body):
 	if body.is_in_group("Player"):
-		body.apply_gravity(attraction_strength, self.position)
+		body.follow_planet(self)
 
 func _on_area_3d_body_exited(body):
 	if body.is_in_group("Player"):
