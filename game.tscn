@@ -73,68 +73,68 @@ script = ExtResource("5_eow3j")
 metadata/_custom_type_script = "uid://c1f8iat5bs3gs"
 
 [node name="Orbit1" type="Node3D" parent="Spiral3D" unique_id=2100605793]
+transform = Transform3D(0.9961947, -0.08715574, 0, 0.08715574, 0.9961947, 0, 0, 0, 1, 0, 0, 0)
 script = ExtResource("8_hve3p")
-orbit_revolution = 10.0
+orbit_revolution = 0.29999999999999716
 orbit_radius = 100.0
 planet_rotation = Vector3(0, -10, 0)
-planet_scale = 16.0
 metadata/_custom_type_script = "uid://c427li25gjrjw"
 
 [node name="PlanetTemplate" parent="Spiral3D/Orbit1" unique_id=1145041183 instance=ExtResource("6_eow3j")]
-constant_linear_velocity = Vector3(42.59336, 0, 95.66626)
+planet_scale = 16.0
 
 [node name="Start" type="Marker3D" parent="Spiral3D/Orbit1/PlanetTemplate" unique_id=316922783]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.68, 0, 0)
 
 [node name="Orbit2" type="Node3D" parent="Spiral3D" unique_id=365874212]
+transform = Transform3D(1, 0, 0, 0, 0.9961947, -0.08715574, 0, 0.08715574, 0.9961947, 0, 0, 0)
 script = ExtResource("8_hve3p")
-orbit_revolution = -3.0
+orbit_revolution = -0.7000000000000028
 orbit_radius = 200.0
-planet_rotation = Vector3(0, 60, 0)
-planet_scale = 20.0
+planet_rotation = Vector3(5, 2, 0)
 metadata/_custom_type_script = "uid://c427li25gjrjw"
 
-[node name="PlanetTemplate" parent="Spiral3D/Orbit2" unique_id=645555998 instance=ExtResource("6_eow3j")]
-constant_linear_velocity = Vector3(-45.802452, 0, -43.011364)
+[node name="PlanetTemplate" parent="Spiral3D/Orbit2" unique_id=2130211821 instance=ExtResource("6_eow3j")]
+planet_scale = 20.0
 
 [node name="Orbit3" type="Node3D" parent="Spiral3D" unique_id=1607926324]
+transform = Transform3D(0.9961947, 0.08715574, 0, -0.08715574, 0.9961947, 0, 0, 0, 1, 0, 0, 0)
 script = ExtResource("8_hve3p")
-orbit_revolution = 2.0
+orbit_revolution = 0.5
 orbit_radius = 380.0
-planet_rotation = Vector3(0, 60, 0)
-planet_scale = 48.0
+planet_rotation = Vector3(0, 5, -5)
 metadata/_custom_type_script = "uid://c427li25gjrjw"
 
 [node name="PlanetTemplate" parent="Spiral3D/Orbit3" unique_id=144265573 instance=ExtResource("6_eow3j")]
-constant_linear_velocity = Vector3(41.228226, 0, -68.07589)
+planet_scale = 48.0
 
 [node name="Orbit4" type="Node3D" parent="Spiral3D" unique_id=1822499358]
+transform = Transform3D(1, 0, 0, 0, 0.9961947, 0.08715574, 0, -0.08715574, 0.9961947, 0, 0, 0)
 script = ExtResource("8_hve3p")
-orbit_revolution = -2.0
+orbit_revolution = -0.5
 orbit_radius = 520.0
-planet_rotation = Vector3(0, 60, 0)
-planet_scale = 20.0
+planet_rotation = Vector3(5, 0, 5)
 metadata/_custom_type_script = "uid://c427li25gjrjw"
 
 [node name="PlanetTemplate" parent="Spiral3D/Orbit4" unique_id=562007932 instance=ExtResource("6_eow3j")]
-constant_linear_velocity = Vector3(56.417572, 0, 93.15649)
+planet_scale = 20.0
 
 [node name="Orbit5" type="Node3D" parent="Spiral3D" unique_id=930415084]
+transform = Transform3D(1, 0, 0, 0, 0.9961947, -0.08715574, 0, 0.08715574, 0.9961947, 0, 0, 0)
 script = ExtResource("8_hve3p")
+orbit_revolution = 0.09999999999999432
 orbit_radius = 570.0
-planet_rotation = Vector3(0, 60, 0)
-planet_scale = 16.0
+planet_rotation = Vector3(0, 10, 0)
 metadata/_custom_type_script = "uid://c427li25gjrjw"
 
 [node name="PlanetTemplate" parent="Spiral3D/Orbit5" unique_id=104623389 instance=ExtResource("6_eow3j")]
-constant_linear_velocity = Vector3(-16.051895, 0, 57.49142)
+planet_scale = 16.0
 
 [node name="Orbit6" type="Node3D" parent="Spiral3D" unique_id=558191194]
 script = ExtResource("8_hve3p")
 orbit_revolution = 2.0
 orbit_radius = 650.0
 planet_rotation = Vector3(0, 30, 0)
-planet_scale = 2.0
 
 [node name="ship" parent="Spiral3D/Orbit6" unique_id=1096816822 instance=ExtResource("11_mfdv2")]

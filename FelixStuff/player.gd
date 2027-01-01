@@ -1,7 +1,7 @@
 extends CharacterBody3D
 
 @export var speed: float = 5.0
-@export var acceleration: float = 10.0
+@export var acceleration: float = 200.0
 @export var jump_velocity: float = 10.0
 @export var mouse_sensitivity: float = 0.002
 
@@ -50,9 +50,10 @@ func _physics_process(delta):
 
 	# Convert input to world direction
 	var direction = Vector3(input_dir.x, 0, input_dir.y).normalized()
-	var local_velocity := get_real_velocity() * global_basis
+	var local_velocity := velocity * global_basis
 
 	if is_on_floor():
+		local_velocity.y = -9.8
 		# Movement with acceleration
 		if direction:
 			if not walk_sfx.is_playing():
@@ -63,16 +64,18 @@ func _physics_process(delta):
 			local_velocity.x = move_toward(local_velocity.x, 0, acceleration * delta)
 			local_velocity.z = move_toward(local_velocity.z, 0, acceleration * delta)
 
+		if Input.is_action_just_pressed("jump"):
+			if not jump_sfx.is_playing():
+				jump_sfx.play()
+			local_velocity.y = jump_velocity
+		else:
+			local_velocity.y = -9.8
+
 	velocity = global_basis * local_velocity
 
-	if _planet:
+	# Gravity
+	if _planet and not is_on_floor():
 		velocity -= target_basis.y.normalized() * _planet.attraction_strength * delta
-
-	# Jump
-	if Input.is_action_just_pressed("jump") && is_on_floor():
-		if not jump_sfx.is_playing():
-			jump_sfx.play()
-		velocity += target_basis.y * jump_velocity
 
 	move_and_slide()
 
