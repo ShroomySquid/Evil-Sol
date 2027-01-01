@@ -5,15 +5,3 @@ extends AnimatableBody3D
 func _on_area_3d_body_entered(body):
 	if body.is_in_group("Player"):
 		body.follow_planet(self)
-
-func _on_area_3d_body_exited(body):
-	if body.is_in_group("Player"):
-		body.remove_gravity()
-
-func _on_surface_area_body_entered(body):
-	if body.is_in_group("Player"):
-		body.planet_surface_reached()
-
-func _on_surface_area_body_exited(body):
-	if body.is_in_group("Player"):
-		body.planet_surface_exited()

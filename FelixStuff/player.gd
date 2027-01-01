@@ -9,11 +9,6 @@ extends CharacterBody3D
 @onready var pivot_camera: Node3D = %PivotCamera
 
 var _planet: Node3D
-
-var is_gravity := false
-#var is_on_planet_surface := false
-var gravity_str: float
-var planet_position: Vector3
 var mouselook := Vector2.ZERO
 
 func _ready():
@@ -43,8 +38,7 @@ func _physics_process(delta):
 		var new_z = new_x.cross(new_y).normalized()
 		target_basis = Basis(new_x, new_y, new_z)
 
-	# global_basis = global_basis.slerp(temp_global_basis, 0.1).orthonormalized()
-	global_basis = target_basis
+	global_basis = global_basis.slerp(target_basis, 0.1).orthonormalized()
 	up_direction = global_basis.y
 
 	if not mouselook.is_zero_approx():
@@ -68,7 +62,7 @@ func _physics_process(delta):
 	velocity = global_basis * local_velocity
 
 	if _planet:
-		velocity -= target_basis.y.normalized() * 9.8 * delta
+		velocity -= target_basis.y.normalized() * _planet.attraction_strength * delta
 
 	# Jump
 	if Input.is_action_just_pressed("jump") && is_on_floor():
@@ -78,22 +72,3 @@ func _physics_process(delta):
 
 func follow_planet(planet: Node3D) -> void:
 	_planet = planet
-
-func apply_gravity(new_gravity_str, new_planet_position):
-	is_gravity = true
-	# velocity = Vector3.ZERO
-	# move_and_slide()
-	gravity_str = new_gravity_str
-	planet_position = new_planet_position
-
-func remove_gravity():
-	pass
-	# is_gravity = false
-
-func planet_surface_reached():
-	pass
-	#is_on_planet_surface = true
-
-func planet_surface_exited():
-	pass
-	#is_on_planet_surface = false

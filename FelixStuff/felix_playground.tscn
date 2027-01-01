@@ -6,9 +6,11 @@
 [node name="FelixPlayground" type="Node3D" unique_id=12339821]
 
 [node name="PlanetTemplate" parent="." unique_id=503982740 instance=ExtResource("1_xatuy")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
 
 [node name="PlanetTemplate2" parent="." unique_id=253886588 instance=ExtResource("1_xatuy")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 22.922197)
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 22.922197)
 
 [node name="Player" parent="." unique_id=1292560677 instance=ExtResource("2_i6wh8")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.6657047, 22.453634)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.45311, 22.453634)
+jump_velocity = 15.0
