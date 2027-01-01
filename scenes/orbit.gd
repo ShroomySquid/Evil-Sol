@@ -2,8 +2,9 @@
 extends Node3D
 
 const DEFAULT_FIELD_SHAPE = preload("res://resources/default_planet_field.tres")
+const PLANET_FIELD_FEEDBACK = &"planet_field_feedback"
 
-@export_range(-10, 10, 0.1, "suffix:revolution/minute")
+@export_range(-100, 100, 0.1, "suffix:revolution/minute")
 var orbit_revolution: float = 1:
 	set = _set_orbit_revolution
 
@@ -43,11 +44,17 @@ func _physics_process(delta: float) -> void:
 		_field_query.transform = Transform3D(Basis(), _planet.global_position)
 		var hit := get_world_3d().direct_space_state.intersect_shape_into(_field_query, _field_result)
 		if hit:
+			print("hit?", hit)
 			var collider := _field_result.get_collider(0) as Node3D
+			print("collider?", collider)
 			if collider:
+				var s := signf(_planet.global_position.signed_angle_to(collider.global_position, global_basis.y))
 				var d := _planet.global_position.distance_to(collider.global_position)
-				var f := 2 * clampf(remap(d, 0, 0.05, 0, 1), 0, 1)
-				_revolution += f * TAU * orbit_revolution / 60 * delta
+				var f := clampf(remap(d, 0, 0.05, 0, 1), 0, 1)
+				_revolution += s * f * TAU * orbit_revolution / 60 * delta
+
+				if collider.has_method(PLANET_FIELD_FEEDBACK):
+					collider.call(PLANET_FIELD_FEEDBACK, delta, f)
 
 func _set_orbit_revolution(value: float) -> void:
 	orbit_revolution = value

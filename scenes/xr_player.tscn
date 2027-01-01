@@ -1,21 +1,26 @@
 [gd_scene format=3 uid="uid://d3xfcu2shsk"]
 
 [ext_resource type="Script" uid="uid://dewlfpfdxpm5m" path="res://scenes/xr_player.gd" id="1_iw8yc"]
+[ext_resource type="PackedScene" uid="uid://dw7fwxrgyng32" path="res://scenes/xr_hand.tscn" id="2_1ppb0"]
 
-[node name="XRPlayer" type="RemoteTransform3D" unique_id=673848069]
-remote_path = NodePath("SubViewport/Node3D")
+[node name="XRPlayer" type="Node3D" unique_id=776603315]
 script = ExtResource("1_iw8yc")
+
+[node name="RemoteTransform3D" type="RemoteTransform3D" parent="." unique_id=1791502673]
+remote_path = NodePath("../SubViewport/Node3D")
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=155753130]
 unique_name_in_owner = true
 use_xr = true
 
 [node name="Node3D" type="Node3D" parent="SubViewport" unique_id=969360445]
+top_level = true
 
 [node name="XROrigin3D" type="XROrigin3D" parent="SubViewport/Node3D" unique_id=1251705496]
 unique_name_in_owner = true
 
 [node name="OpenXRRenderModelManager" type="OpenXRRenderModelManager" parent="SubViewport/Node3D/XROrigin3D" unique_id=1275659395]
+visible = false
 
 [node name="Head" type="XRCamera3D" parent="SubViewport/Node3D/XROrigin3D" unique_id=1637572904]
 unique_name_in_owner = true
@@ -26,8 +31,18 @@ current = true
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1, 0)
 tracker = &"left_hand"
+pose = &"grip"
 
 [node name="Right" type="XRController3D" parent="SubViewport/Node3D/XROrigin3D" unique_id=1399286137]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 0)
 tracker = &"right_hand"
+pose = &"grip"
+
+[node name="Left" parent="." unique_id=1868867335 node_paths=PackedStringArray("controller") instance=ExtResource("2_1ppb0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1, 0)
+controller = NodePath("../SubViewport/Node3D/XROrigin3D/Left")
+
+[node name="Right" parent="." unique_id=832488998 node_paths=PackedStringArray("controller") instance=ExtResource("2_1ppb0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 0)
+controller = NodePath("../SubViewport/Node3D/XROrigin3D/Right")

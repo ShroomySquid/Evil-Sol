@@ -1,11 +1,14 @@
 [gd_scene format=3 uid="uid://dw7fwxrgyng32"]
 
+[ext_resource type="Script" uid="uid://deoo120h3prmf" path="res://scenes/xr_hand.gd" id="1_oxmtm"]
+
 [sub_resource type="SphereShape3D" id="SphereShape3D_04lpv"]
-radius = 0.01
+radius = 0.02
 
 [node name="XRHand" type="AnimatableBody3D" unique_id=1868867335]
-collision_layer = 9
+collision_layer = 8
 collision_mask = 0
+script = ExtResource("1_oxmtm")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1207799894]
 shape = SubResource("SphereShape3D_04lpv")

@@ -13,6 +13,7 @@ ambient_light_source = 2
 ambient_light_color = Color(1, 1, 1, 1)
 ambient_light_energy = 0.01
 glow_enabled = true
+glow_intensity = 0.1
 
 [node name="Node3D" type="Node3D" unique_id=1542074276]
 
@@ -29,25 +30,42 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 [node name="Sun" parent="." unique_id=1812511983 instance=ExtResource("2_e2o6t")]
 
 [node name="Orbit1" parent="." unique_id=921134023 instance=ExtResource("3_feb5d")]
-orbit_revolution = 4.0
+orbit_revolution = 10.0
+orbit_radius = 0.3
 planet_rotation = Vector3(0, -10, 0)
 
 [node name="TestPlanet" parent="Orbit1" unique_id=533869578 instance=ExtResource("4_fc0e3")]
-transform = Transform3D(-0.99672127, 0, 0.08091163, 0, 1, 0, -0.08091163, 0, -0.99672127, 0.63401365, 0, 0.7733218)
+transform = Transform3D(-0.06368724, 0, 0.18958886, 0, 0.2, 0, -0.18958886, 0, -0.06368724, -0.2610666, 0, -0.14779799)
 
 [node name="Orbit2" parent="." unique_id=2141081989 instance=ExtResource("3_feb5d")]
 transform = Transform3D(1, 0, 0, 0, 0.99619466, 0.08715573, 0, -0.08715573, 0.99619466, 0, 0, 0)
-orbit_revolution = -2.0
-orbit_radius = 2.0
+orbit_revolution = -3.0
+orbit_radius = 0.6
 planet_rotation = Vector3(0, 60, 0)
 
 [node name="TestPlanet" parent="Orbit2" unique_id=1052995302 instance=ExtResource("4_fc0e3")]
-transform = Transform3D(-0.9857066, 0, 0.16847017, 0, 1, 0, -0.16847017, 0, -0.9857066, -1.8077686, 0, 0.855554)
+transform = Transform3D(-0.45058262, 0, -0.21673784, 0, 0.5, 0, 0.21673784, 0, -0.45058262, -0.25971007, 0, -0.54087955)
 
 [node name="Orbit3" parent="." unique_id=1783070365 instance=ExtResource("3_feb5d")]
 transform = Transform3D(1, 0, 0, 0, 0.9961946, -0.08715573, 0, 0.08715573, 0.9961946, 0, 0, 0)
-orbit_radius = 3.0
 planet_rotation = Vector3(0, 60, 0)
 
 [node name="TestPlanet" parent="Orbit3" unique_id=1404142605 instance=ExtResource("4_fc0e3")]
-transform = Transform3D(0.99915266, 0, -0.041154627, 0, 1, 0, 0.041154627, 0, 0.99915266, -0.657663, 0, 2.9270258)
+transform = Transform3D(0.41901353, 0, 0.27281436, 0, 0.5, 0, -0.27281436, 0, 0.41901353, 0.58619815, 0, -0.81016773)
+
+[node name="Orbit4" parent="." unique_id=1989815538 instance=ExtResource("3_feb5d")]
+transform = Transform3D(1, 0, 0, 0, 0.9961946, -0.08715573, 0, 0.08715573, 0.9961946, 0, 0, 0)
+orbit_revolution = -2.0
+orbit_radius = 1.2
+planet_rotation = Vector3(0, 60, 0)
+
+[node name="TestPlanet" parent="Orbit4" unique_id=860891296 instance=ExtResource("4_fc0e3")]
+transform = Transform3D(0.23267078, 0, -0.4425656, 0, 0.5, 0, 0.4425656, 0, 0.23267078, 0.28065723, 0, 1.1667184)
+
+[node name="Orbit5" parent="." unique_id=74295374 instance=ExtResource("3_feb5d")]
+transform = Transform3D(1, 0, 0, 0, 0.9961946, -0.08715573, 0, 0.08715573, 0.9961946, 0, 0, 0)
+orbit_radius = 1.5
+planet_rotation = Vector3(0, 60, 0)
+
+[node name="TestPlanet" parent="Orbit5" unique_id=10208789 instance=ExtResource("4_fc0e3")]
+transform = Transform3D(-0.9755143, 0, -0.21993503, 0, 1, 0, 0.21993503, 0, -0.9755143, -0.6392503, 0, -1.3569669)
