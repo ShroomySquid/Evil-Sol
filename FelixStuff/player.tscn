@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://b1pet3ijg8k2w" path="res://FelixStuff/player.gd" id="1_qf535"]
 [ext_resource type="PackedScene" uid="uid://n5pnc5cedv30" path="res://assets/STEFFY.glb" id="2_8bgnm"]
 [ext_resource type="PackedScene" uid="uid://cncb6bjevvmps" path="res://assets/animtions/steffy_model.tscn" id="3_nlpbk"]
+[ext_resource type="AudioStream" uid="uid://fkt55dvfitsp" path="res://SoundStuff/walk.mp3" id="3_nlpbk"]
+[ext_resource type="AudioStream" uid="uid://bi8yx68c63ccv" path="res://SoundStuff/jump.mp3" id="4_0qylo"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_jqano"]
 
@@ -35,3 +37,11 @@ current = true
 [node name="STEFFY2" parent="." unique_id=288581301 node_paths=PackedStringArray("controller") instance=ExtResource("3_nlpbk")]
 transform = Transform3D(-8, 0, -6.993822e-07, 0, 8, 0, 6.993822e-07, 0, -8, 0, -0.8, 0)
 controller = NodePath("..")
+[node name="WalkSFX" type="AudioStreamPlayer3D" parent="." unique_id=593157556]
+unique_name_in_owner = true
+stream = ExtResource("3_nlpbk")
+volume_db = -12.0
+
+[node name="JumpSFX" type="AudioStreamPlayer3D" parent="." unique_id=1100727646]
+unique_name_in_owner = true
+stream = ExtResource("4_0qylo")
