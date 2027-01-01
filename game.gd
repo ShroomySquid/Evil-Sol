@@ -6,7 +6,12 @@ extends Node3D
 
 func _ready() -> void:
 	if steffy_scene:
-		_spawn_steffy.call_deferred()
+		_spawn_steffy_deferred()
+
+func _spawn_steffy_deferred() -> void:
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	_spawn_steffy()
 
 func _spawn_steffy() -> void:
 	var steffy: CharacterBody3D = steffy_scene.instantiate()

@@ -80,8 +80,6 @@ planet_scale = 16.0
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.68, 0, 0)
 
-[node name="CSGBox3D" type="CSGBox3D" parent="Spiral3D/Orbit1/PlanetTemplate/Start" unique_id=708308138]
-
 [node name="Orbit2" type="Node3D" parent="Spiral3D" unique_id=365874212]
 transform = Transform3D(1, 0, 0, 0, 0.9961947, -0.08715574, 0, 0.08715574, 0.9961947, 0, 0, 0)
 script = ExtResource("8_hve3p")
