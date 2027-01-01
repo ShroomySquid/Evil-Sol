@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://vmmnsxab13bp" path="res://scenes/sun.tscn" id="2_e2o6t"]
 [ext_resource type="PackedScene" uid="uid://dqjw1de4v07db" path="res://scenes/orbit.tscn" id="3_feb5d"]
 [ext_resource type="PackedScene" uid="uid://gyg00ytxqxgy" path="res://scenes/test_planet.tscn" id="4_fc0e3"]
+[ext_resource type="Shader" uid="uid://cpv185lbn43v4" path="res://synthwavegrid.gdshader" id="5_7jktm"]
 
 [sub_resource type="Environment" id="Environment_e2o6t"]
 background_mode = 2
@@ -14,6 +15,22 @@ ambient_light_color = Color(1, 1, 1, 1)
 ambient_light_energy = 0.01
 glow_enabled = true
 glow_intensity = 0.1
+
+[sub_resource type="MultiMesh" id="MultiMesh_fc0e3"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ryrav"]
+render_priority = 0
+shader = ExtResource("5_7jktm")
+shader_parameter/grid_color = Color(0.101960786, 0.9019608, 0.8235294, 1)
+shader_parameter/grid_scale = 40.0
+shader_parameter/line_width = -0.005
+shader_parameter/glow_strength = 2.0
+shader_parameter/fade_radius = 0.45
+shader_parameter/fade_softness = 0.12
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_fc0e3"]
+material = SubResource("ShaderMaterial_ryrav")
+size = Vector2(20, 20)
 
 [node name="Node3D" type="Node3D" unique_id=1542074276]
 
@@ -69,3 +86,10 @@ planet_rotation = Vector3(0, 60, 0)
 
 [node name="TestPlanet" parent="Orbit5" unique_id=10208789 instance=ExtResource("4_fc0e3")]
 transform = Transform3D(-0.9755143, 0, -0.21993503, 0, 1, 0, 0.21993503, 0, -0.9755143, -0.6392503, 0, -1.3569669)
+
+[node name="MultiMeshInstance3D" type="MultiMeshInstance3D" parent="." unique_id=697990839]
+multimesh = SubResource("MultiMesh_fc0e3")
+
+[node name="SynthWaveGravityPlaneMesh" type="MeshInstance3D" parent="." unique_id=18597949]
+visible = false
+mesh = SubResource("PlaneMesh_fc0e3")
