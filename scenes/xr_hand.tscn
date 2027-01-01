@@ -5,6 +5,63 @@
 [sub_resource type="SphereShape3D" id="SphereShape3D_04lpv"]
 radius = 0.02
 
+[sub_resource type="Curve" id="Curve_p57ks"]
+_data = [Vector2(0, 0.3370787), 0.0, -0.8681829, 0, 0, Vector2(1, 0), -0.07945422, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_p57ks"]
+curve = SubResource("Curve_p57ks")
+
+[sub_resource type="Curve" id="Curve_oxmtm"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 2.3958516, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_rwhfb"]
+curve = SubResource("Curve_oxmtm")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_oxmtm"]
+inherit_velocity_ratio = 1.0
+velocity_pivot = Vector3(0, 0, -1)
+direction = Vector3(0, 0, -1)
+spread = 22.0
+initial_velocity_min = 0.099999994
+initial_velocity_max = 0.29999998
+gravity = Vector3(0, 0, 0)
+damping_min = 0.05
+damping_max = 0.2
+scale_over_velocity_max = 0.29999998
+scale_over_velocity_curve = SubResource("CurveTexture_rwhfb")
+alpha_curve = SubResource("CurveTexture_p57ks")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6v2cq"]
+transparency = 4
+vertex_color_use_as_albedo = true
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_3bfhn"]
+material = SubResource("StandardMaterial3D_6v2cq")
+size = Vector2(0.02, 0.02)
+orientation = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p57ks"]
+transparency = 4
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0.49803922)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_oxmtm"]
+material = SubResource("StandardMaterial3D_p57ks")
+top_radius = 0.0
+bottom_radius = 0.015
+height = 0.02
+radial_segments = 8
+rings = 0
+cap_top = false
+cap_bottom = false
+
 [node name="XRHand" type="AnimatableBody3D" unique_id=1868867335]
 collision_layer = 8
 collision_mask = 0
@@ -12,3 +69,15 @@ script = ExtResource("1_oxmtm")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1207799894]
 shape = SubResource("SphereShape3D_04lpv")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1211321479]
+unique_name_in_owner = true
+emitting = false
+amount = 500
+trail_lifetime = 0.1
+process_material = SubResource("ParticleProcessMaterial_oxmtm")
+draw_pass_1 = SubResource("PlaneMesh_3bfhn")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="GPUParticles3D" unique_id=756936066]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.01)
+mesh = SubResource("CylinderMesh_oxmtm")

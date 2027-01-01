@@ -1,7 +1,7 @@
 @tool
 extends Node3D
 
-const DEFAULT_FIELD_SHAPE = preload("res://resources/default_planet_field.tres")
+const DEFAULT_PLANET_FIELD = 0.2
 const PLANET_FIELD_FEEDBACK = &"planet_field_feedback"
 
 @export_range(-100, 100, 0.1, "suffix:revolution/minute")
@@ -14,7 +14,7 @@ var orbit_revolution: float = 1:
 @export var planet_rotation := Vector3.ZERO:
 	set = _set_planet_rotation
 
-@export var planet_field: Shape3D = DEFAULT_FIELD_SHAPE:
+@export var planet_field: float = DEFAULT_PLANET_FIELD:
 	get = _get_planet_field,
 	set = _set_planet_field
 
@@ -31,30 +31,39 @@ func _init() -> void:
 	_field_query.collide_with_bodies = true
 	_field_query.collision_mask = 0b1000
 	_field_query.motion = Vector3.ZERO
-	_field_query.shape = DEFAULT_FIELD_SHAPE
+	_field_query.shape = SphereShape3D.new()
+	_field_query.shape.radius = DEFAULT_PLANET_FIELD
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
+	if Engine.is_editor_hint():
+		return
+
 	_revolution += TAU * orbit_revolution / 60 * delta
+
 	if _planet:
 		_planet.position = Vector3(cos(_revolution), 0, sin(_revolution)) * orbit_radius
 		_planet.rotation += planet_rotation / 60 * delta
 
-func _physics_process(delta: float) -> void:
-	if planet_field and _planet:
 		_field_query.transform = Transform3D(Basis(), _planet.global_position)
-		var hit := get_world_3d().direct_space_state.intersect_shape_into(_field_query, _field_result)
-		if hit:
-			print("hit?", hit)
-			var collider := _field_result.get_collider(0) as Node3D
-			print("collider?", collider)
-			if collider:
-				var s := signf(_planet.global_position.signed_angle_to(collider.global_position, global_basis.y))
-				var d := _planet.global_position.distance_to(collider.global_position)
-				var f := clampf(remap(d, 0, 0.05, 0, 1), 0, 1)
-				_revolution += s * f * TAU * orbit_revolution / 60 * delta
 
-				if collider.has_method(PLANET_FIELD_FEEDBACK):
-					collider.call(PLANET_FIELD_FEEDBACK, delta, f)
+		var hit := get_world_3d().direct_space_state.intersect_shape_into(_field_query, _field_result)
+		if not hit:
+			return
+
+		for i in _field_result.get_intersection_count():
+			var collider := _field_result.get_collider(i) as Node3D
+			if not collider:
+				continue
+
+			var direction := global_basis.y.cross(_planet.position).normalized() * signf(orbit_revolution)
+			var diff := collider.global_position - _planet.global_position
+			var dot := direction.dot(diff.normalized())
+			var d := _planet.global_position.distance_to(collider.global_position)
+			var f := clampf(remap(d, planet_field * 0.5, planet_field * 0.9, 1, 0), 0, 1)
+			if not is_zero_approx(f):
+				_revolution += 0.8 * dot * f * TAU * orbit_revolution / 60 * delta
+			if collider.has_method(PLANET_FIELD_FEEDBACK):
+				collider.call(PLANET_FIELD_FEEDBACK, _planet.global_position, f)
 
 func _set_orbit_revolution(value: float) -> void:
 	orbit_revolution = value
@@ -67,11 +76,11 @@ func _set_orbit_radius(value: float) -> void:
 func _set_planet_rotation(value: Vector3) -> void:
 	planet_rotation = value
 
-func _get_planet_field() -> Shape3D:
-	return _field_query.shape
+func _get_planet_field() -> float:
+	return _field_query.shape.radius
 
-func _set_planet_field(value: Shape3D) -> void:
-	_field_query.shape = value
+func _set_planet_field(value: float) -> void:
+	_field_query.shape.radius = value
 
 func _on_child_order_changed() -> void:
 	_planet = get_child(0) as Node3D

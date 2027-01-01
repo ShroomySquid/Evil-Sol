@@ -40,9 +40,18 @@ environment = SubResource("Environment_e2o6t")
 [node name="DefaultCamera" type="Camera3D" parent="." unique_id=1410386877]
 editor_description = "Non-current camera just so we see something until a proper character is there with its own current camera."
 transform = Transform3D(0.7842261, 0.3255622, -0.5282032, 0, 0.8512883, 0.52469826, 0.6204751, -0.41148207, 0.66760254, -2.1128166, 2.0987968, 2.670415)
+cull_mask = 1048573
+
+[node name="MultiMeshInstance3D" type="MultiMeshInstance3D" parent="." unique_id=697990839]
+multimesh = SubResource("MultiMesh_fc0e3")
 
 [node name="XRPlayer" parent="." unique_id=422908028 instance=ExtResource("2_7jktm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="SynthWaveGravityPlaneMesh" type="MeshInstance3D" parent="XRPlayer" unique_id=18597949]
+visible = false
+layers = 2
+mesh = SubResource("PlaneMesh_fc0e3")
 
 [node name="Sun" parent="." unique_id=1812511983 instance=ExtResource("2_e2o6t")]
 
@@ -52,44 +61,42 @@ orbit_radius = 0.3
 planet_rotation = Vector3(0, -10, 0)
 
 [node name="TestPlanet" parent="Orbit1" unique_id=533869578 instance=ExtResource("4_fc0e3")]
-transform = Transform3D(0.15671228, 0, 0.124262884, 0, 0.2, 0, -0.124262884, 0, 0.15671228, -0.29964903, 0, -0.01450766)
+transform = Transform3D(-0.14209966, 0, 0.14073978, 0, 0.2, 0, -0.14073978, 0, -0.14209966, -0.2882505, 0, 0.08313638)
 
 [node name="Orbit2" parent="." unique_id=2141081989 instance=ExtResource("3_feb5d")]
 transform = Transform3D(1, 0, 0, 0, 0.99619466, 0.08715573, 0, -0.08715573, 0.99619466, 0, 0, 0)
 orbit_revolution = -3.0
 orbit_radius = 0.6
 planet_rotation = Vector3(0, 60, 0)
+planet_field = 0.4
 
 [node name="TestPlanet" parent="Orbit2" unique_id=1052995302 instance=ExtResource("4_fc0e3")]
-transform = Transform3D(-0.029340036, 0, -0.49913839, 0, 0.5, 0, 0.49913839, 0, -0.029340036, -0.008707687, 0, -0.59993684)
+transform = Transform3D(0.2892225, 0, 0.40786064, 0, 0.5, 0, -0.40786064, 0, 0.2892225, -0.58421075, 0, 0.13673994)
 
 [node name="Orbit3" parent="." unique_id=1783070365 instance=ExtResource("3_feb5d")]
 transform = Transform3D(1, 0, 0, 0, 0.9961946, -0.08715573, 0, 0.08715573, 0.9961946, 0, 0, 0)
+orbit_revolution = 2.0
 planet_rotation = Vector3(0, 60, 0)
+planet_field = 0.4
 
 [node name="TestPlanet" parent="Orbit3" unique_id=1404142605 instance=ExtResource("4_fc0e3")]
-transform = Transform3D(-0.03494818, 0, 0.49877712, 0, 0.5, 0, -0.49877712, 0, -0.03494818, -0.9952224, 0, 0.09763425)
+transform = Transform3D(-0.2314046, 0, -0.44322893, 0, 0.5, 0, 0.44322893, 0, -0.2314046, -0.36191246, 0, -0.9322121)
 
 [node name="Orbit4" parent="." unique_id=1989815538 instance=ExtResource("3_feb5d")]
-transform = Transform3D(1, 0, 0, 0, 0.9961946, -0.08715573, 0, 0.08715573, 0.9961946, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 0.9848076, 0.17364816, 0, -0.17364816, 0.9848076, 0, 0, 0)
 orbit_revolution = -2.0
 orbit_radius = 1.2
 planet_rotation = Vector3(0, 60, 0)
+planet_field = 0.4
 
 [node name="TestPlanet" parent="Orbit4" unique_id=860891296 instance=ExtResource("4_fc0e3")]
-transform = Transform3D(0.49986666, 0, -0.0115466425, 0, 0.5, 0, 0.0115466425, 0, 0.49986666, -1.1999439, 0, 0.011610475)
+transform = Transform3D(-0.4188623, 0, 0.27304646, 0, 0.5, 0, -0.27304646, 0, -0.4188623, -0.43429497, 0, 1.1186546)
 
 [node name="Orbit5" parent="." unique_id=74295374 instance=ExtResource("3_feb5d")]
 transform = Transform3D(1, 0, 0, 0, 0.9961946, -0.08715573, 0, 0.08715573, 0.9961946, 0, 0, 0)
 orbit_radius = 1.5
 planet_rotation = Vector3(0, 60, 0)
+planet_field = 0.8
 
 [node name="TestPlanet" parent="Orbit5" unique_id=10208789 instance=ExtResource("4_fc0e3")]
-transform = Transform3D(-0.2814445, 0, -0.95957726, 0, 1, 0, 0.95957726, 0, -0.2814445, 0.0072566317, 0, -1.4999825)
-
-[node name="MultiMeshInstance3D" type="MultiMeshInstance3D" parent="." unique_id=697990839]
-multimesh = SubResource("MultiMesh_fc0e3")
-
-[node name="SynthWaveGravityPlaneMesh" type="MeshInstance3D" parent="." unique_id=18597949]
-visible = false
-mesh = SubResource("PlaneMesh_fc0e3")
+transform = Transform3D(0.59785867, 0, 0.53156847, 0, 0.8, 0, -0.53156847, 0, 0.59785867, 0.8472594, 0, -1.2378011)
