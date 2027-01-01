@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://vmmnsxab13bp"]
 
+[ext_resource type="Script" uid="uid://be86a23a3erbf" path="res://scenes/sun.gd" id="1_cojbh"]
+
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_88e3s"]
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_vef74"]
@@ -22,7 +24,11 @@ height = 2.0
 radial_segments = 32
 rings = 16
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_mfdv2"]
+radius = 1.0
+
 [node name="Sun" type="Node3D" unique_id=1812511983]
+script = ExtResource("1_cojbh")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=529247852]
 mesh = SubResource("SphereMesh_feb5d")
@@ -32,3 +38,13 @@ shadow_enabled = true
 shadow_caster_mask = 4294967293
 omni_range = 1024.0
 omni_attenuation = 0.1
+
+[node name="Area3D" type="Area3D" parent="." unique_id=155619314]
+collision_layer = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1782069762]
+shape = SubResource("SphereShape3D_mfdv2")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
