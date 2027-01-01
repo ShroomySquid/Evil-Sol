@@ -14,6 +14,10 @@ var orbit_revolution: float = 1:
 @export var planet_rotation := Vector3.ZERO:
 	set = _set_planet_rotation
 
+@export_custom(PROPERTY_HINT_LINK, "")
+var planet_scale := Vector3.ONE:
+	set = _set_planet_scale
+
 @export var planet_field: float = DEFAULT_PLANET_FIELD:
 	get = _get_planet_field,
 	set = _set_planet_field
@@ -34,15 +38,18 @@ func _init() -> void:
 	_field_query.shape = SphereShape3D.new()
 	_field_query.shape.radius = DEFAULT_PLANET_FIELD
 
+func _ready() -> void:
+	_planet = get_child(0) as Node3D
+
 func _physics_process(delta: float) -> void:
-	if Engine.is_editor_hint():
-		return
-
 	_revolution += TAU * orbit_revolution / 60 * delta
-
 	if _planet:
 		_planet.position = Vector3(cos(_revolution), 0, sin(_revolution)) * orbit_radius
 		_planet.rotation += planet_rotation / 60 * delta
+		_planet.scale = planet_scale
+
+		if Engine.is_editor_hint():
+			return
 
 		_field_query.transform = Transform3D(Basis(), _planet.global_position)
 
@@ -65,6 +72,12 @@ func _physics_process(delta: float) -> void:
 			if collider.has_method(PLANET_FIELD_FEEDBACK):
 				collider.call(PLANET_FIELD_FEEDBACK, _planet.global_position, f)
 
+func _notification(what: int) -> void:
+	match what:
+		NOTIFICATION_EDITOR_PRE_SAVE:
+			if _planet:
+				_planet.transform = Transform3D.IDENTITY
+
 func _set_orbit_revolution(value: float) -> void:
 	orbit_revolution = value
 
@@ -75,6 +88,11 @@ func _set_orbit_radius(value: float) -> void:
 
 func _set_planet_rotation(value: Vector3) -> void:
 	planet_rotation = value
+
+func _set_planet_scale(value: Vector3) -> void:
+	planet_scale = value
+	if _planet:
+		_planet.scale = planet_scale
 
 func _get_planet_field() -> float:
 	return _field_query.shape.radius
