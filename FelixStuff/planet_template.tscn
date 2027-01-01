@@ -9,21 +9,19 @@ uv1_triplanar = true
 
 [sub_resource type="SphereMesh" id="SphereMesh_bsd7s"]
 material = SubResource("StandardMaterial3D_8bgnm")
-radius = 5.0
-height = 10.0
+radius = 1.0
+height = 2.0
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_qf535"]
-radius = 5.0
+radius = 1.0
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_80c5i"]
-radius = 10.0
-
-[sub_resource type="SphereShape3D" id="SphereShape3D_xl11u"]
-radius = 6.0
+radius = 2.0
 
 [node name="PlanetTemplate" type="AnimatableBody3D" unique_id=1145041183]
 collision_layer = 4
-collision_mask = 3
+collision_mask = 0
+sync_to_physics = false
 script = ExtResource("1_80c5i")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1190667078]
@@ -34,17 +32,9 @@ shape = SubResource("SphereShape3D_qf535")
 
 [node name="GravityArea" type="Area3D" parent="." unique_id=1549335129]
 collision_layer = 4
-collision_mask = 3
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="GravityArea" unique_id=2093333478]
 shape = SubResource("SphereShape3D_80c5i")
 
-[node name="SurfaceArea" type="Area3D" parent="." unique_id=1388059545]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="SurfaceArea" unique_id=349910678]
-shape = SubResource("SphereShape3D_xl11u")
-
 [connection signal="body_entered" from="GravityArea" to="." method="_on_area_3d_body_entered"]
 [connection signal="body_exited" from="GravityArea" to="." method="_on_area_3d_body_exited"]
-[connection signal="body_entered" from="SurfaceArea" to="." method="_on_surface_area_body_entered"]
-[connection signal="body_exited" from="SurfaceArea" to="." method="_on_surface_area_body_exited"]

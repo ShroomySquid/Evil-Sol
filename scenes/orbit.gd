@@ -14,8 +14,7 @@ var orbit_revolution: float = 1:
 @export var planet_rotation := Vector3.ZERO:
 	set = _set_planet_rotation
 
-@export_custom(PROPERTY_HINT_LINK, "")
-var planet_scale := Vector3.ONE:
+@export var planet_scale: float = 1:
 	set = _set_planet_scale
 
 @export var planet_field: float = DEFAULT_PLANET_FIELD:
@@ -46,7 +45,7 @@ func _physics_process(delta: float) -> void:
 	if _planet:
 		_planet.position = Vector3(cos(_revolution), 0, sin(_revolution)) * orbit_radius
 		_planet.rotation += planet_rotation / 60 * delta
-		_planet.scale = planet_scale
+		_planet.scale = Vector3.ONE * planet_scale
 
 		if Engine.is_editor_hint():
 			return
@@ -89,10 +88,10 @@ func _set_orbit_radius(value: float) -> void:
 func _set_planet_rotation(value: Vector3) -> void:
 	planet_rotation = value
 
-func _set_planet_scale(value: Vector3) -> void:
+func _set_planet_scale(value: float) -> void:
 	planet_scale = value
 	if _planet:
-		_planet.scale = planet_scale
+		_planet.scale = Vector3.ONE * planet_scale
 
 func _get_planet_field() -> float:
 	return _field_query.shape.radius

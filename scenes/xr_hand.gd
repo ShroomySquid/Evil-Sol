@@ -11,7 +11,7 @@ class Feedback:
 var _feedbacks: Array[Feedback] = []
 
 func _physics_process(delta: float) -> void:
-	global_transform = controller.global_transform
+	global_transform = Transform3D(controller.global_basis.scaled(global_basis.get_scale()), controller.global_position)
 
 	if _feedbacks.size() > 0:
 		if _feedbacks.size() > 1:
