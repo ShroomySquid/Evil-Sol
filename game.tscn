@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://byab64nxqa87a" path="res://FelixStuff/planet_template.tscn" id="6_eow3j"]
 [ext_resource type="Script" uid="uid://c427li25gjrjw" path="res://nodes/orbit_3d.gd" id="8_hve3p"]
 [ext_resource type="AudioStream" uid="uid://byofrk71xf1wt" path="res://SoundStuff/Music.mp3" id="10_hve3p"]
+[ext_resource type="PackedScene" uid="uid://bue8gvobvr87v" path="res://assets/ship.glb" id="11_mfdv2"]
 
 [sub_resource type="Environment" id="Environment_e2o6t"]
 background_mode = 2
@@ -128,3 +129,12 @@ metadata/_custom_type_script = "uid://c427li25gjrjw"
 
 [node name="PlanetTemplate" parent="Spiral3D/Orbit5" unique_id=104623389 instance=ExtResource("6_eow3j")]
 constant_linear_velocity = Vector3(-16.051895, 0, 57.49142)
+
+[node name="Orbit6" type="Node3D" parent="Spiral3D" unique_id=558191194]
+script = ExtResource("8_hve3p")
+orbit_revolution = 2.0
+orbit_radius = 650.0
+planet_rotation = Vector3(0, 30, 0)
+planet_scale = 2.0
+
+[node name="ship" parent="Spiral3D/Orbit6" unique_id=1096816822 instance=ExtResource("11_mfdv2")]
