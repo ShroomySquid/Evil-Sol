@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b1pet3ijg8k2w" path="res://FelixStuff/player.gd" id="1_qf535"]
 [ext_resource type="PackedScene" uid="uid://n5pnc5cedv30" path="res://assets/STEFFY.glb" id="2_8bgnm"]
+[ext_resource type="PackedScene" uid="uid://cncb6bjevvmps" path="res://assets/animtions/steffy_model.tscn" id="3_nlpbk"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_jqano"]
 
@@ -14,6 +15,7 @@ jump_velocity = 15.0
 
 [node name="STEFFY" parent="." unique_id=881781507 instance=ExtResource("2_8bgnm")]
 transform = Transform3D(-8, 0, 1.2079664e-06, 0, 8, 0, -1.2079664e-06, 0, -8, 0, -0.8, 0)
+visible = false
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1079453134]
 visible = false
@@ -29,3 +31,7 @@ unique_name_in_owner = true
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7437303, 2.8449793)
 current = true
+
+[node name="STEFFY2" parent="." unique_id=288581301 node_paths=PackedStringArray("controller") instance=ExtResource("3_nlpbk")]
+transform = Transform3D(-8, 0, -6.993822e-07, 0, 8, 0, 6.993822e-07, 0, -8, 0, -0.8, 0)
+controller = NodePath("..")

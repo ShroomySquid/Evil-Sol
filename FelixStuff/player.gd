@@ -60,8 +60,10 @@ func _physics_process(delta):
 			local_velocity.x = move_toward(local_velocity.x, 0, acceleration * delta)
 			local_velocity.z = move_toward(local_velocity.z, 0, acceleration * delta)
 
-		if Input.is_action_just_pressed("jump"):
+		if Input.is_action_just_released("jump"):  # so that we can power a jump? also it works with the anims
 			local_velocity.y = jump_velocity
+		#if Input.is_action_just_pressed("jump"):
+		#	local_velocity.y = jump_velocity
 		else:
 			local_velocity.y = -9.8
 
