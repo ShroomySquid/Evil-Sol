@@ -3,6 +3,7 @@ extends AnimatableBody3D
 @export var controller: XRController3D
 
 @onready var particles: GPUParticles3D = %GPUParticles3D
+@onready var laser_sfx := %LaserSFX
 
 class Feedback:
 	var planet_position: Vector3
@@ -22,8 +23,10 @@ func _physics_process(delta: float) -> void:
 
 		particles.global_basis = Basis.looking_at(global_position.direction_to(feedback.planet_position), Vector3.UP)
 		if is_zero_approx(feedback.factor):
+			laser_sfx.stop()
 			particles.emitting = false
 		else:
+			laser_sfx.play()
 			particles.emitting = true
 			particles.amount = roundi(remap(feedback.factor, 0, 1, 200, 500))
 

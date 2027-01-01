@@ -3,8 +3,10 @@ extends Node3D
 @export var steffy_scene: PackedScene
 
 @onready var start: Node3D = %Start
+@onready var music_player := %MusicPlayer
 
 func _ready() -> void:
+	music_player.play()
 	if steffy_scene:
 		_spawn_steffy.call_deferred()
 

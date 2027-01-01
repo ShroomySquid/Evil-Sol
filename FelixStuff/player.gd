@@ -6,7 +6,9 @@ extends CharacterBody3D
 @export var mouse_sensitivity: float = 0.002
 
 @onready var camera := %Camera3D
-@onready var pivot_camera: Node3D = %PivotCamera
+@onready var pivot_camera := %PivotCamera
+@onready var walk_sfx := %WalkSFX
+@onready var jump_sfx := %JumpSFX
 
 var _planet: Node3D
 var mouselook := Vector2.ZERO
@@ -53,6 +55,8 @@ func _physics_process(delta):
 	if is_on_floor():
 		# Movement with acceleration
 		if direction:
+			if not walk_sfx.is_playing():
+				walk_sfx.play()
 			local_velocity.x = move_toward(local_velocity.x, direction.x * speed, acceleration * delta)
 			local_velocity.z = move_toward(local_velocity.z, direction.z * speed, acceleration * delta)
 		else:
@@ -66,6 +70,8 @@ func _physics_process(delta):
 
 	# Jump
 	if Input.is_action_just_pressed("jump") && is_on_floor():
+		if not jump_sfx.is_playing():
+			jump_sfx.play()
 		velocity += target_basis.y * jump_velocity
 
 	move_and_slide()
