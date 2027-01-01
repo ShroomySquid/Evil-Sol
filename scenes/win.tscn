@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://ql6tn7gib4uq"]
+
+[ext_resource type="Sky" uid="uid://dqdemlp3k7fiy" path="res://space_sky.tres" id="1_r4oei"]
+
+[sub_resource type="Environment" id="Environment_826fv"]
+background_mode = 2
+sky = ExtResource("1_r4oei")
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.02
+glow_enabled = true
+
+[node name="Win" type="Node3D" unique_id=1123824134]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1102342775]
+environment = SubResource("Environment_826fv")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=57336222]
+current = true
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1476902574]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+text = "You Escaped!"

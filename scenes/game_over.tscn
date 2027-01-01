@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dgexoi1ob4ohb"]
+
+[ext_resource type="Sky" uid="uid://dqdemlp3k7fiy" path="res://space_sky.tres" id="1_xeevv"]
+
+[sub_resource type="Environment" id="Environment_wqhvx"]
+background_mode = 2
+sky = ExtResource("1_xeevv")
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.02
+glow_enabled = true
+
+[node name="GameOver" type="Node3D" unique_id=2032491576]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=286141276]
+environment = SubResource("Environment_wqhvx")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=2007321671]
+current = true
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1916380533]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+text = "Game Over"

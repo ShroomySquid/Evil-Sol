@@ -65,7 +65,9 @@ layers = 2
 mesh = SubResource("PlaneMesh_fc0e3")
 
 [node name="Sun" parent="." unique_id=1812511983 instance=ExtResource("2_e2o6t")]
-transform = Transform3D(64, 0, 0, 0, 64, 0, 0, 0, 64, 0, 0, 0)
+unique_name_in_owner = true
+sun_radius = 64.0
+sun_speed = 1.5
 
 [node name="Spiral3D" type="Node3D" parent="." unique_id=1953496072]
 script = ExtResource("5_eow3j")
@@ -154,3 +156,5 @@ planet_rotation = Vector3(0, -0.1, 0)
 planet_field = 32.0
 
 [node name="Ship" parent="Spiral3D/Orbit6" unique_id=1438437548 instance=ExtResource("11_mfdv2")]
+
+[connection signal="death" from="Sun" to="." method="_on_death"]

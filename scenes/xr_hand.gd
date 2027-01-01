@@ -35,8 +35,8 @@ func _physics_process(delta: float) -> void:
 				laser_sfx.play()
 
 		if controller:
-			var amplitude := remap(feedback.factor, 0, 1, 0, 0.4)
-			controller.trigger_haptic_pulse("haptic", 1, amplitude, delta, 0)
+			var amplitude := remap(feedback.factor, 0, 1, 0, 0.2)
+			controller.trigger_haptic_pulse("haptic", 0, amplitude, delta, 0)
 
 	_feedbacks.clear()
 
