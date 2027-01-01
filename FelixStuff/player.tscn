@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://bh7480f2yb2fh"]
 
 [ext_resource type="Script" uid="uid://b1pet3ijg8k2w" path="res://FelixStuff/player.gd" id="1_qf535"]
-[ext_resource type="PackedScene" uid="uid://n5pnc5cedv30" path="res://assets/STEFFY.glb" id="2_8bgnm"]
 [ext_resource type="AudioStream" uid="uid://fkt55dvfitsp" path="res://SoundStuff/walk.mp3" id="3_nlpbk"]
 [ext_resource type="AudioStream" uid="uid://bi8yx68c63ccv" path="res://SoundStuff/jump.mp3" id="4_0qylo"]
 [ext_resource type="PackedScene" uid="uid://cncb6bjevvmps" path="res://assets/animtions/steffy_model.tscn" id="5_mkti0"]
@@ -25,10 +24,6 @@ size = Vector3(0.2, 0.3, 0.05)
 collision_mask = 5
 script = ExtResource("1_qf535")
 jump_velocity = 40.0
-
-[node name="STEFFY" parent="." unique_id=881781507 instance=ExtResource("2_8bgnm")]
-transform = Transform3D(-8, 0, 1.2079664e-06, 0, 8, 0, -1.2079664e-06, 0, -8, 0, -0.8, 0)
-visible = false
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1079453134]
 visible = false
@@ -59,6 +54,34 @@ stream = ExtResource("4_0qylo")
 transform = Transform3D(-8, 0, -6.993822e-07, 0, 8, 0, 6.993822e-07, 0, -8, 0, -0.8, 0)
 controller = NodePath("..")
 
+[node name="Cylinder" parent="STEFFY2/rig/Skeleton3D/head" parent_id_path=PackedInt32Array(288581301, 1416479585) index="0" unique_id=1468920987]
+layers = 4
+
+[node name="body" parent="STEFFY2/rig/Skeleton3D" parent_id_path=PackedInt32Array(288581301, 1827624339) index="1" unique_id=478881153]
+layers = 4
+
+[node name="Cube" parent="STEFFY2/rig/Skeleton3D" parent_id_path=PackedInt32Array(288581301, 1827624339) index="2" unique_id=607016846]
+layers = 4
+
+[node name="helmet" parent="STEFFY2/rig/Skeleton3D" parent_id_path=PackedInt32Array(288581301, 1827624339) index="3" unique_id=1606615416]
+layers = 4
+
+[node name="STE-THICC" parent="." unique_id=844355444 node_paths=PackedStringArray("controller") instance=ExtResource("5_mkti0")]
+transform = Transform3D(-200, 0, -3.019916e-05, 0, 200, 0, 3.019916e-05, 0, -200, 0, -0.8, 0)
+controller = NodePath("..")
+
+[node name="Cylinder" parent="STE-THICC/rig/Skeleton3D/head" parent_id_path=PackedInt32Array(844355444, 1416479585) index="0" unique_id=1468920987]
+layers = 2
+
+[node name="body" parent="STE-THICC/rig/Skeleton3D" parent_id_path=PackedInt32Array(844355444, 1827624339) index="1" unique_id=478881153]
+layers = 2
+
+[node name="Cube" parent="STE-THICC/rig/Skeleton3D" parent_id_path=PackedInt32Array(844355444, 1827624339) index="2" unique_id=607016846]
+layers = 2
+
+[node name="helmet" parent="STE-THICC/rig/Skeleton3D" parent_id_path=PackedInt32Array(844355444, 1827624339) index="3" unique_id=1606615416]
+layers = 2
+
 [node name="Arrow" type="Node3D" parent="." unique_id=1626651835]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45691013, 0)
@@ -68,4 +91,5 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0
 layers = 4
 mesh = SubResource("PrismMesh_0qylo")
 
-[editable path="STEFFY"]
+[editable path="STEFFY2"]
+[editable path="STE-THICC"]

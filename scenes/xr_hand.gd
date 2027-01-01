@@ -12,8 +12,10 @@ class Feedback:
 var _feedbacks: Array[Feedback] = []
 
 func _physics_process(delta: float) -> void:
-	global_transform = Transform3D(controller.global_basis.scaled(global_basis.get_scale()), controller.global_position)
-
+	global_transform = Transform3D(
+		controller.global_basis.orthonormalized().scaled(global_basis.get_scale()),
+		controller.global_position,
+	)
 	if _feedbacks.size() > 0:
 		if _feedbacks.size() > 1:
 			_feedbacks.sort_custom(func(a: Feedback, b: Feedback):
@@ -21,18 +23,20 @@ func _physics_process(delta: float) -> void:
 			)
 		var feedback := _feedbacks[0]
 
-		particles.global_basis = Basis.looking_at(global_position.direction_to(feedback.planet_position), Vector3.UP)
+		particles.look_at(feedback.planet_position)
+
 		if is_zero_approx(feedback.factor):
-			laser_sfx.stop()
 			particles.emitting = false
+			laser_sfx.stop()
 		else:
-			laser_sfx.play()
 			particles.emitting = true
-			particles.amount = roundi(remap(feedback.factor, 0, 1, 200, 500))
+			particles.amount_ratio = feedback.factor
+			if not laser_sfx.playing:
+				laser_sfx.play()
 
 		if controller:
 			var amplitude := remap(feedback.factor, 0, 1, 0, 0.4)
-			controller.trigger_haptic_pulse("haptic", 150, amplitude, delta, 0)
+			controller.trigger_haptic_pulse("haptic", 1, amplitude, delta, 0)
 
 	_feedbacks.clear()
 

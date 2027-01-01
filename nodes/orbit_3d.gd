@@ -2,6 +2,7 @@
 extends Node3D
 class_name Orbit3D
 
+const PATATE = 4.0
 const DEFAULT_PLANET_FIELD = 0.2
 const PLANET_FIELD_FEEDBACK = &"planet_field_feedback"
 
@@ -54,32 +55,35 @@ func _physics_process(delta: float) -> void:
 
 	_spin += TAU * planet_rotation / 60 * delta
 	_revolution += TAU * orbit_revolution / 60 * delta
+
 	if _planet:
+		if not Engine.is_editor_hint():
+			_orbit_feedback(delta)
+
 		_update_planet_transform()
 
-		if Engine.is_editor_hint():
-			return
+func _orbit_feedback(delta: float) -> void:
+	_field_query.transform = Transform3D(Basis(), _planet.global_position)
 
-		_field_query.transform = Transform3D(Basis(), _planet.global_position)
+	var hit := get_world_3d().direct_space_state.intersect_shape_into(_field_query, _field_result)
+	if not hit:
+		return
 
-		var hit := get_world_3d().direct_space_state.intersect_shape_into(_field_query, _field_result)
-		if not hit:
-			return
+	for i in _field_result.get_intersection_count():
+		var collider := _field_result.get_collider(i) as Node3D
+		if not collider:
+			continue
 
-		for i in _field_result.get_intersection_count():
-			var collider := _field_result.get_collider(i) as Node3D
-			if not collider:
-				continue
+		var tangent := global_basis * Vector3.UP.cross(_planet.position).normalized()
+		var diff := collider.global_position - _planet.global_position
+		var push := tangent.dot(diff.normalized())
+		var f := clampf(remap(diff.length(), planet_field * 0.5, planet_field * 0.9, 1, 0), 0, 1)
 
-			var direction := global_basis.y.cross(_planet.position).normalized() * signf(orbit_revolution)
-			var diff := collider.global_position - _planet.global_position
-			var dot := direction.dot(diff.normalized())
-			var d := _planet.global_position.distance_to(collider.global_position)
-			var f := clampf(remap(d, planet_field * 0.5, planet_field * 0.9, 1, 0), 0, 1)
-			if not is_zero_approx(f):
-				_revolution += 0.8 * dot * f * TAU * orbit_revolution / 60 * delta
-			if collider.has_method(PLANET_FIELD_FEEDBACK):
-				collider.call(PLANET_FIELD_FEEDBACK, _planet.global_position, f)
+		if not is_zero_approx(f):
+			_revolution += PATATE * push * f * TAU * minf(absf(orbit_revolution), 1) / 60 * delta
+
+		if collider.has_method(PLANET_FIELD_FEEDBACK):
+			collider.call(PLANET_FIELD_FEEDBACK, _planet.global_position, f)
 
 func _notification(what: int) -> void:
 	match what:
