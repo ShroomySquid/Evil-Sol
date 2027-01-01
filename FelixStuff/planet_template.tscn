@@ -1,14 +1,30 @@
 [gd_scene format=3 uid="uid://byab64nxqa87a"]
 
 [ext_resource type="Script" uid="uid://bk4s6ms61mwk2" path="res://FelixStuff/planet_template.gd" id="1_80c5i"]
-[ext_resource type="Texture2D" uid="uid://dijexfu7asvf7" path="res://icon.svg" id="2_xl11u"]
+[ext_resource type="Shader" uid="uid://c7kfvyyop7vwt" path="res://FelixStuff/planet_template.gdshader" id="2_xl11u"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8bgnm"]
-albedo_texture = ExtResource("2_xl11u")
-uv1_triplanar = true
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_xl11u"]
+noise_type = 2
+domain_warp_enabled = true
+domain_warp_amplitude = 91.49
+domain_warp_frequency = 0.015
+domain_warp_fractal_gain = 0.045
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_iotsf"]
+width = 2048
+height = 2048
+noise = SubResource("FastNoiseLite_xl11u")
+seamless = true
+invert = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6x0te"]
+render_priority = 0
+shader = ExtResource("2_xl11u")
+shader_parameter/tex = SubResource("NoiseTexture2D_iotsf")
 
 [sub_resource type="SphereMesh" id="SphereMesh_bsd7s"]
-material = SubResource("StandardMaterial3D_8bgnm")
+resource_local_to_scene = true
+material = SubResource("ShaderMaterial_6x0te")
 radius = 1.0
 height = 2.0
 
@@ -26,6 +42,7 @@ collision_mask = 0
 script = ExtResource("1_80c5i")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1190667078]
+instance_shader_parameters/modulate = Color(1, 1, 1, 1)
 mesh = SubResource("SphereMesh_bsd7s")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=160696465]

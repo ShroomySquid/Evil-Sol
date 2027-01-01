@@ -9,6 +9,7 @@ extends CharacterBody3D
 @onready var pivot_camera := %PivotCamera
 @onready var walk_sfx := %WalkSFX
 @onready var jump_sfx := %JumpSFX
+@onready var arrow := %Arrow
 
 var _planet: Node3D
 var mouselook := Vector2.ZERO
@@ -43,6 +44,10 @@ func _physics_process(delta):
 	global_basis = global_basis.slerp(target_basis, 0.1).orthonormalized()
 	up_direction = global_basis.y
 
+	var exit := get_tree().get_first_node_in_group("Exit") as Node3D
+	if exit:
+		arrow.look_at(exit.global_position, global_basis.y)
+
 	if not mouselook.is_zero_approx():
 		rotate_object_local(Vector3.DOWN, mouselook.x * mouse_sensitivity)
 		pivot_camera.rotation.x = clampf(pivot_camera.rotation.x - mouselook.y * mouse_sensitivity, -PI / 2, PI / 2)
@@ -53,7 +58,6 @@ func _physics_process(delta):
 	var local_velocity := velocity * global_basis
 
 	if is_on_floor():
-		local_velocity.y = -9.8
 		# Movement with acceleration
 		if direction:
 			if not walk_sfx.is_playing():
@@ -64,10 +68,8 @@ func _physics_process(delta):
 			local_velocity.x = move_toward(local_velocity.x, 0, acceleration * delta)
 			local_velocity.z = move_toward(local_velocity.z, 0, acceleration * delta)
 
-		if Input.is_action_just_released("jump"):  # so that we can power a jump? also it works with the anims
+		if Input.is_action_just_released("jump"): # so that we can power a jump? also it works with the anims
 			local_velocity.y = jump_velocity
-		#if Input.is_action_just_pressed("jump"):
-		#	local_velocity.y = jump_velocity
 		else:
 			local_velocity.y = -9.8
 

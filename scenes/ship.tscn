@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://k3eklqfke4x8"]
+
+[ext_resource type="Script" uid="uid://cq70lxr05jcxa" path="res://scenes/ship.gd" id="1_2gnfn"]
+[ext_resource type="PackedScene" uid="uid://bue8gvobvr87v" path="res://assets/ship.glb" id="1_q631a"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_q631a"]
+resource_local_to_scene = true
+radius = 10.0
+
+[node name="Ship" type="AnimatableBody3D" unique_id=1438437548 groups=["Exit"]]
+script = ExtResource("1_2gnfn")
+
+[node name="ship" parent="." unique_id=1814306672 instance=ExtResource("1_q631a")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+
+[node name="Label3D" type="Label3D" parent="ship" unique_id=1323568569]
+unique_name_in_owner = true
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0.4, 0)
+layers = 4
+pixel_size = 0.001
+billboard = 1
+no_depth_test = true
+fixed_size = true
+text = "EXIT"
+font_size = 128
+
+[node name="Area3D" type="Area3D" parent="." unique_id=823985771]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=296429377]
+shape = SubResource("SphereShape3D_q631a")

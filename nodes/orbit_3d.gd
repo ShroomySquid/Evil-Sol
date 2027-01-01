@@ -5,6 +5,8 @@ class_name Orbit3D
 const DEFAULT_PLANET_FIELD = 0.2
 const PLANET_FIELD_FEEDBACK = &"planet_field_feedback"
 
+@export var preview := true
+
 @export_range(-100, 100, 0.1, "suffix:revolution/minute")
 var orbit_revolution: float = 1:
 	set = _set_orbit_revolution
@@ -33,7 +35,7 @@ var _revolution: float = 0:
 var _spin := Vector3.ZERO
 
 func _init() -> void:
-	child_order_changed.connect(_on_child_order_changed)
+	child_order_changed.connect(_update_planet_reference)
 	_field_query.collide_with_areas = false
 	_field_query.collide_with_bodies = true
 	_field_query.collision_mask = 0b1000
@@ -42,16 +44,18 @@ func _init() -> void:
 	_field_query.shape.radius = DEFAULT_PLANET_FIELD
 
 func _ready() -> void:
-	_planet = get_child(0) as Node3D
+	_update_planet_reference()
+	if _planet:
+		_update_planet_transform()
 
 func _physics_process(delta: float) -> void:
-	_spin += planet_rotation / 60 * delta
+	if Engine.is_editor_hint() and not preview:
+		return
+
+	_spin += TAU * planet_rotation / 60 * delta
 	_revolution += TAU * orbit_revolution / 60 * delta
 	if _planet:
-		_planet.transform = Transform3D(
-			Basis.from_euler(_spin).scaled(Vector3.ONE * planet_scale),
-			Vector3(cos(_revolution), 0, sin(_revolution)) * orbit_radius,
-		)
+		_update_planet_transform()
 
 		if Engine.is_editor_hint():
 			return
@@ -82,6 +86,9 @@ func _notification(what: int) -> void:
 		NOTIFICATION_EDITOR_PRE_SAVE:
 			if _planet:
 				_planet.transform = Transform3D.IDENTITY
+		NOTIFICATION_EDITOR_POST_SAVE:
+			if _planet:
+				_update_planet_transform()
 
 func _set_orbit_revolution(value: float) -> void:
 	orbit_revolution = value
@@ -89,7 +96,7 @@ func _set_orbit_revolution(value: float) -> void:
 func _set_orbit_radius(value: float) -> void:
 	orbit_radius = value
 	if _planet:
-		_planet.position.z = orbit_radius
+		_update_planet_transform()
 
 func _set_planet_rotation(value: Vector3) -> void:
 	planet_rotation = value
@@ -97,7 +104,7 @@ func _set_planet_rotation(value: Vector3) -> void:
 func _set_planet_scale(value: float) -> void:
 	planet_scale = value
 	if _planet:
-		_planet.scale = Vector3.ONE * planet_scale
+		_update_planet_transform()
 
 func _get_planet_field() -> float:
 	return _field_query.shape.radius
@@ -105,5 +112,11 @@ func _get_planet_field() -> float:
 func _set_planet_field(value: float) -> void:
 	_field_query.shape.radius = value
 
-func _on_child_order_changed() -> void:
+func _update_planet_reference() -> void:
 	_planet = get_child(0) as Node3D
+
+func _update_planet_transform() -> void:
+	_planet.transform = Transform3D(
+		Basis.from_euler(_spin).scaled(Vector3.ONE * planet_scale),
+		Vector3(cos(_revolution), 0, sin(_revolution)) * orbit_radius,
+	)

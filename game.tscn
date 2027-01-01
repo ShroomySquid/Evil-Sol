@@ -10,16 +10,15 @@
 [ext_resource type="PackedScene" uid="uid://byab64nxqa87a" path="res://FelixStuff/planet_template.tscn" id="6_eow3j"]
 [ext_resource type="Script" uid="uid://c427li25gjrjw" path="res://nodes/orbit_3d.gd" id="8_hve3p"]
 [ext_resource type="AudioStream" uid="uid://byofrk71xf1wt" path="res://SoundStuff/Music.mp3" id="10_hve3p"]
-[ext_resource type="PackedScene" uid="uid://bue8gvobvr87v" path="res://assets/ship.glb" id="11_mfdv2"]
+[ext_resource type="PackedScene" uid="uid://k3eklqfke4x8" path="res://scenes/ship.tscn" id="11_mfdv2"]
 
 [sub_resource type="Environment" id="Environment_e2o6t"]
 background_mode = 2
 sky = ExtResource("1_80nbo")
 ambient_light_source = 2
 ambient_light_color = Color(1, 1, 1, 1)
-ambient_light_energy = 0.01
+ambient_light_energy = 0.02
 glow_enabled = true
-glow_intensity = 0.1
 
 [sub_resource type="MultiMesh" id="MultiMesh_fc0e3"]
 
@@ -75,12 +74,14 @@ metadata/_custom_type_script = "uid://c1f8iat5bs3gs"
 [node name="Orbit1" type="Node3D" parent="Spiral3D" unique_id=2100605793]
 transform = Transform3D(0.9961947, -0.08715574, 0, 0.08715574, 0.9961947, 0, 0, 0, 1, 0, 0, 0)
 script = ExtResource("8_hve3p")
+preview = false
 orbit_revolution = 0.29999999999999716
 orbit_radius = 100.0
-planet_rotation = Vector3(0, -10, 0)
+planet_rotation = Vector3(0, -1, 0)
 metadata/_custom_type_script = "uid://c427li25gjrjw"
 
 [node name="PlanetTemplate" parent="Spiral3D/Orbit1" unique_id=1145041183 instance=ExtResource("6_eow3j")]
+planet_color = Color(0.5920519, 0.72743964, 1, 1)
 planet_scale = 16.0
 
 [node name="Start" type="Marker3D" parent="Spiral3D/Orbit1/PlanetTemplate" unique_id=316922783]
@@ -90,51 +91,60 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.68, 0, 0)
 [node name="Orbit2" type="Node3D" parent="Spiral3D" unique_id=365874212]
 transform = Transform3D(1, 0, 0, 0, 0.9961947, -0.08715574, 0, 0.08715574, 0.9961947, 0, 0, 0)
 script = ExtResource("8_hve3p")
+preview = false
 orbit_revolution = -0.7000000000000028
-orbit_radius = 200.0
-planet_rotation = Vector3(5, 2, 0)
+orbit_radius = 195.0
+planet_rotation = Vector3(1, 0.5, 0)
 metadata/_custom_type_script = "uid://c427li25gjrjw"
 
 [node name="PlanetTemplate" parent="Spiral3D/Orbit2" unique_id=2130211821 instance=ExtResource("6_eow3j")]
-planet_scale = 20.0
+planet_color = Color(0.9999998, 0.32395774, 0.8648488, 1)
+planet_scale = 30.0
 
 [node name="Orbit3" type="Node3D" parent="Spiral3D" unique_id=1607926324]
 transform = Transform3D(0.9961947, 0.08715574, 0, -0.08715574, 0.9961947, 0, 0, 0, 1, 0, 0, 0)
 script = ExtResource("8_hve3p")
+preview = false
 orbit_revolution = 0.5
-orbit_radius = 380.0
-planet_rotation = Vector3(0, 5, -5)
+orbit_radius = 360.0
+planet_rotation = Vector3(0, 0.5, -0.5)
 metadata/_custom_type_script = "uid://c427li25gjrjw"
 
 [node name="PlanetTemplate" parent="Spiral3D/Orbit3" unique_id=144265573 instance=ExtResource("6_eow3j")]
+planet_color = Color(0.9647059, 0.972549, 0, 1)
 planet_scale = 48.0
 
 [node name="Orbit4" type="Node3D" parent="Spiral3D" unique_id=1822499358]
 transform = Transform3D(1, 0, 0, 0, 0.9961947, 0.08715574, 0, -0.08715574, 0.9961947, 0, 0, 0)
 script = ExtResource("8_hve3p")
+preview = false
 orbit_revolution = -0.5
-orbit_radius = 520.0
-planet_rotation = Vector3(5, 0, 5)
+orbit_radius = 500.0
+planet_rotation = Vector3(1, 0, 1)
 metadata/_custom_type_script = "uid://c427li25gjrjw"
 
 [node name="PlanetTemplate" parent="Spiral3D/Orbit4" unique_id=562007932 instance=ExtResource("6_eow3j")]
+planet_color = Color(0.62465763, 0.99999994, 0.50321615, 1)
 planet_scale = 20.0
 
 [node name="Orbit5" type="Node3D" parent="Spiral3D" unique_id=930415084]
 transform = Transform3D(1, 0, 0, 0, 0.9961947, -0.08715574, 0, 0.08715574, 0.9961947, 0, 0, 0)
 script = ExtResource("8_hve3p")
+preview = false
 orbit_revolution = 0.09999999999999432
-orbit_radius = 570.0
-planet_rotation = Vector3(0, 10, 0)
+orbit_radius = 575.0
+planet_rotation = Vector3(0, 1, 0)
 metadata/_custom_type_script = "uid://c427li25gjrjw"
 
 [node name="PlanetTemplate" parent="Spiral3D/Orbit5" unique_id=104623389 instance=ExtResource("6_eow3j")]
+planet_color = Color(1, 0, 0.17254902, 1)
 planet_scale = 16.0
 
 [node name="Orbit6" type="Node3D" parent="Spiral3D" unique_id=558191194]
 script = ExtResource("8_hve3p")
-orbit_revolution = 2.0
-orbit_radius = 650.0
-planet_rotation = Vector3(0, 30, 0)
+preview = false
+orbit_revolution = 0.09999999999999432
+orbit_radius = 620.0
+planet_rotation = Vector3(0, -0.1, 0)
 
-[node name="ship" parent="Spiral3D/Orbit6" unique_id=1096816822 instance=ExtResource("11_mfdv2")]
+[node name="Ship" parent="Spiral3D/Orbit6" unique_id=1438437548 instance=ExtResource("11_mfdv2")]
