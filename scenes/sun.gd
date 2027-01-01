@@ -16,7 +16,6 @@ func _physics_process(delta: float) -> void:
 	if not Engine.is_editor_hint():
 		sun_radius += sun_speed * delta
 		sun_shape.radius = sun_radius
-		prints(sun_shape.radius)
 
 	mesh_instance.scale = Vector3.ONE * sun_radius
 
