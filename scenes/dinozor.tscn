@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://c8w4jtedjx717"]
+
+[ext_resource type="Script" uid="uid://b5x0ui48dx6k5" path="res://scenes/dinozor.gd" id="1_2k0d6"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wmdhq"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_2k0d6"]
+
+[node name="Dinozor" type="CharacterBody3D" unique_id=1185550500]
+script = ExtResource("1_2k0d6")
+
+[node name="Timer" type="Timer" parent="." unique_id=1532772396]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1806358460]
+shape = SubResource("BoxShape3D_wmdhq")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1952840099]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("PrismMesh_2k0d6")
+
+[connection signal="timeout" from="Timer" to="." method="_pick_random_direction"]
