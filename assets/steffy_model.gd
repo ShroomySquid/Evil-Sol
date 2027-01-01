@@ -24,7 +24,7 @@ func _update_rotation(delta: float) -> void:
 
 func _update_animation() -> void:
 	if not controller.is_on_floor():
-		_play("jump_air")
+		_play("idle/jump_air")
 	elif Input.is_action_pressed("jump"):
 		_play("jump_shake")
 	elif _get_move_dir().length() > 0.1:
